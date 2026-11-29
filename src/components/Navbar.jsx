@@ -1,0 +1,181 @@
+import React, { useState, useEffect } from 'react'
+import Logo from './Logo'
+import SlideCommit from './common/SlideCommit/SlideCommit'
+import './Navbar.css'
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About Us', href: '#about' },
+  { id: 'services', label: 'Our Services', href: '#services' },
+  { id: 'products', label: 'Our Products', href: '#products' },
+  { id: 'partnerships', label: 'Our Partnerships', href: '#partnerships' },
+  { id: 'contact', label: 'Contact', href: '#contact' }
+]
+
+export default function Navbar() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen)
+  }
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false)
+  }
+
+  const handleNavClick = (e, targetId) => {
+    e.preventDefault()
+    closeMobileMenu()
+    setActiveSection(targetId)
+    if (targetId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      try { window.history.pushState(null, '', '#home') } catch (err) {}
+      return
+    }
+    const el = document.getElementById(targetId)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      try { window.history.pushState(null, '', `#${targetId}`) } catch (err) {}
+    }
+  }
+
+  // Active section scroll spy
+  useEffect(() => {
+    const sectionIds = ['home', 'about', 'services', 'products', 'partnerships', 'contact']
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 120
+      let current = 'home'
+
+      for (let i = 0; i < sectionIds.length; i++) {
+        const id = sectionIds[i]
+        const el = document.getElementById(id)
+        if (el) {
+          const top = el.offsetTop
+          const height = el.offsetHeight
+          if (scrollY >= top && scrollY < top + height) {
+            current = id
+            break
+          }
+        }
+      }
+      setActiveSection(current)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  return (
+    <header className="navbar-header">
+      <nav className="navbar" aria-label="Main Navigation">
+        {/* Left: Brand Logo */}
+        <div className="nav-brand-group">
+          <a href="#home" className="nav-brand-link" onClick={(e) => handleNavClick(e, 'home')} aria-label="ADR Enterprises Home">
+            <Logo />
+          </a>
+          <span className="nav-divider" aria-hidden="true"></span>
+        </div>
+
+        {/* Center: Desktop Navigation Links */}
+        <ul className="nav-links">
+          {NAV_ITEMS.map((item) => (
+            <li key={item.id} className="nav-item">
+              <a
+                href={item.href}
+                className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+                onClick={(e) => handleNavClick(e, item.id)}
+                aria-current={activeSection === item.id ? 'page' : undefined}
+              >
+                {item.label}
+                {activeSection === item.id && (
+                  <span className="active-indicator" aria-hidden="true"></span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Right: CTA Quote Button */}
+        <div className="nav-actions">
+          <SlideCommit
+            label="Slide for Quote"
+            doneLabel="Opening..."
+            onConfirm={() => {
+              return new Promise((resolve) => {
+                const el = document.getElementById('contact')
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                setTimeout(resolve, 600)
+              })
+            }}
+            trackColor="rgba(3, 29, 66, 0.95)"
+            handleColor="#FF6500"
+            successColor="#16A34A"
+            width={185}
+            height={42}
+            radius={21}
+            speed={55}
+            className="nav-slide-btn"
+          />
+        </div>
+
+        {/* Mobile Menu Hamburger Toggle */}
+        <button
+          className={`nav-hamburger ${isMobileMenuOpen ? 'open' : ''}`}
+          onClick={toggleMobileMenu}
+          aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+          aria-expanded={isMobileMenuOpen}
+        >
+          <span className="hamburger-line"></span>
+          <span className="hamburger-line"></span>
+          <span className="hamburger-line"></span>
+        </button>
+
+        {/* Mobile Dropdown Drawer */}
+        <div className={`mobile-drawer ${isMobileMenuOpen ? 'open' : ''}`}>
+          <ul className="mobile-nav-links">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={item.href}
+                  className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  aria-current={activeSection === item.id ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mobile-nav-action">
+            <SlideCommit
+              label="Slide for Quote"
+              doneLabel="Opening..."
+              onConfirm={() => {
+                return new Promise((resolve) => {
+                  closeMobileMenu()
+                  const el = document.getElementById('contact')
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  setTimeout(resolve, 600)
+                })
+              }}
+              trackColor="#062B59"
+              handleColor="#FF6500"
+              successColor="#16A34A"
+              width={260}
+              height={50}
+              radius={25}
+              speed={55}
+              className="mobile-slide-btn"
+            />
+          </div>
+        </div>
+      </nav>
+    </header>
+  )
+}

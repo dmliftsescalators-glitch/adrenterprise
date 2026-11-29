@@ -1,0 +1,325 @@
+/* ==========================================================================
+   ADR ENTERPRISES — Top Navigation Bar Styling
+   ========================================================================== */
+
+.navbar-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-top: 1.15rem;
+  padding-bottom: 0.5rem;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.navbar {
+  pointer-events: auto;
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 1.75rem;
+  background: rgba(3, 29, 66, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Brand & Logo Group */
+.nav-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.nav-brand-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.logo-img {
+  height: clamp(54px, 5.5vw, 68px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+  transition: transform 0.25s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.03);
+}
+
+.nav-divider {
+  width: 1px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Desktop Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+  position: relative;
+  padding: 0.5rem 0;
+  display: inline-block;
+}
+
+.nav-link:hover {
+  color: #FF6500;
+}
+
+.nav-link.active {
+  color: #FF6500;
+  font-weight: 600;
+}
+
+.active-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background-color: #FF6500;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(255, 101, 0, 0.5);
+}
+
+/* Nav Actions (CTA Button) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-nav-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #FF6500;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px rgba(255, 101, 0, 0.4);
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-nav-quote:hover {
+  background: #e55a00;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 101, 0, 0.55);
+}
+
+.btn-quote-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-arrow-icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+
+.btn-nav-quote:hover .btn-arrow-icon {
+  transform: translateX(3px);
+}
+
+/* Slide to Quote Button in Navbar */
+.nav-slide-btn {
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-slide-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 101, 0, 0.5);
+}
+
+.mobile-slide-btn {
+  box-shadow: 0 6px 18px rgba(255, 101, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Mobile Hamburger Toggle */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 28px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 60;
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 2.5px;
+  background-color: #FFFFFF;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav-hamburger.open .hamburger-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-hamburger.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-hamburger.open .hamburger-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Drawer */
+.mobile-drawer {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 1.25rem;
+  }
+  
+  .navbar {
+    padding: 0.65rem 1.25rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-links,
+  .nav-actions,
+  .nav-divider {
+    display: none;
+  }
+
+  .nav-hamburger {
+    display: flex;
+  }
+
+  .navbar {
+    border-radius: 16px;
+  }
+
+  .mobile-drawer {
+    display: block;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: rgba(3, 29, 66, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 1.5rem 1.25rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-drawer.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-nav-link {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: block;
+    padding: 0.5rem 0.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-nav-link.active {
+    color: #FF6500;
+    font-weight: 600;
+  }
+
+  .mobile-nav-action {
+    margin-top: 1.5rem;
+    display: flex;
+  }
+
+  .btn-nav-quote.mobile {
+    width: 100%;
+    justify-content: center;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-header {
+    padding-top: 0.75rem;
+  }
+
+  .navbar {
+    width: min(100% - 24px, 1440px);
+    padding: 0.6rem 1rem;
+  }
+
+  .logo-img {
+    height: 44px;
+  }
+}

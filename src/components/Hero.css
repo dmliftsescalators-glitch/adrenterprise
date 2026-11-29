@@ -1,0 +1,370 @@
+/* ==========================================================================
+   ADR ENTERPRISES — Combined Hero Section (Civil Construction & Electrical)
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  background-color: #031D42;
+}
+
+/* Background Media & Cinematic Overlays */
+.hero-bg-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  display: block;
+  animation: heroBgZoomFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Focused semi-transparent navy gradient over upper-left sky region */
+.hero-overlay-sky-contrast {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 22% 28%,
+      rgba(3, 29, 66, 0.65) 0%,
+      rgba(3, 29, 66, 0.32) 48%,
+      transparent 82%),
+    linear-gradient(135deg,
+      rgba(3, 29, 66, 0.58) 0%,
+      rgba(3, 29, 66, 0.22) 38%,
+      transparent 70%);
+}
+
+/* Ambient gradient preserving original equipment colors */
+.hero-overlay-ambient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(3, 29, 66, 0.45) 0%,
+      rgba(3, 29, 66, 0.05) 20%,
+      transparent 55%,
+      rgba(3, 29, 66, 0.38) 100%);
+}
+
+/* Soft corner vignette */
+.hero-overlay-edge-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%,
+      transparent 68%,
+      rgba(3, 29, 66, 0.22) 100%);
+}
+
+/* Hero Content Area — Safely Upper-Left Aligned */
+.hero-content-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: clamp(5.75rem, 11vh, 7.75rem);
+  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+  padding-left: clamp(1.5rem, 5.5vw, 5.5rem);
+  padding-right: clamp(1.5rem, 5.5vw, 5.5rem);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.hero-text-block {
+  width: min(100%, 720px);
+  text-align: left;
+}
+
+/* Main Hero Heading */
+.hero-heading {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
+  font-size: clamp(2.35rem, 5.2vw, 4.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 clamp(0.75rem, 1.4vw, 1.15rem) 0;
+  text-align: left;
+}
+
+.hero-heading-line {
+  display: block;
+  text-shadow: 0 2px 14px rgba(3, 29, 66, 0.45);
+}
+
+.line-white {
+  color: #FFFFFF;
+  animation: heroFadeUp 0.5s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.line-copper {
+  color: #DF9676;
+  animation: heroFadeUp 0.5s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Supporting Text */
+.hero-supporting-text {
+  font-size: clamp(0.96rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
+  color: #F1F5F9;
+  max-width: 620px;
+  margin: 0 0 clamp(1.15rem, 2.2vh, 1.65rem) 0;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  opacity: 0.96;
+  text-shadow: 0 1px 8px rgba(3, 29, 66, 0.55);
+  animation: heroFadeUp 0.5s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hero Action Buttons */
+.hero-buttons-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+  animation: heroFadeUp 0.5s 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.82rem 1.9rem;
+  min-height: 50px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
+  background: rgba(6, 43, 89, 0.45);
+  border: 1.5px solid #DF9676;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.hero-btn:hover {
+  background: rgba(223, 150, 118, 0.22);
+  border-color: #EAA88C;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(223, 150, 118, 0.35);
+}
+
+.hero-btn:focus-visible {
+  outline: 2px solid #DF9676;
+  outline-offset: 3px;
+}
+
+.hero-btn-arrow {
+  width: 17px;
+  height: 17px;
+  color: #DF9676;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.hero-btn:hover .hero-btn-arrow {
+  transform: translateX(4px);
+  color: #FFFFFF;
+}
+
+/* Secondary Button subtle variant */
+.hero-btn-electrical {
+  background: rgba(6, 43, 89, 0.55);
+}
+
+/* Entrance Animations */
+@keyframes heroBgZoomFade {
+  0% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-img,
+  .line-white,
+  .line-copper,
+  .hero-supporting-text,
+  .hero-buttons-group {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-btn {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+
+/* Laptops / Smaller Desktops */
+@media (max-width: 1200px) {
+  .hero-heading {
+    font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+  }
+
+  .hero-text-block {
+    max-width: 620px;
+  }
+}
+
+/* Tablets (1024px & 768px) */
+@media (max-width: 1024px) {
+  .hero-content-wrapper {
+    padding-top: clamp(6.25rem, 13vh, 8rem);
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-heading {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.15;
+  }
+
+  .hero-supporting-text {
+    font-size: 1.05rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .hero-btn {
+    padding: 0.75rem 1.65rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content-wrapper {
+    padding-top: 5.75rem;
+    padding-bottom: 2.75rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .hero-bg-img {
+    object-position: 45% center;
+  }
+
+  .hero-overlay-sky-contrast {
+    background:
+      radial-gradient(ellipse 85% 65% at 30% 30%,
+        rgba(3, 29, 66, 0.72) 0%,
+        rgba(3, 29, 66, 0.45) 55%,
+        transparent 90%),
+      linear-gradient(180deg,
+        rgba(3, 29, 66, 0.65) 0%,
+        rgba(3, 29, 66, 0.3) 40%,
+        transparent 75%);
+  }
+
+  .hero-heading {
+    font-size: clamp(1.85rem, 5.8vw, 2.65rem);
+    line-height: 1.18;
+  }
+
+  .hero-supporting-text {
+    font-size: 0.96rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-buttons-group {
+    flex-direction: row;
+    width: 100%;
+    gap: 0.85rem;
+  }
+
+  .hero-btn {
+    flex: 1;
+    min-width: 160px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile Screens (480px, 390px, 360px) */
+@media (max-width: 480px) {
+  .hero-content-wrapper {
+    padding-top: 5.25rem;
+    padding-bottom: 2.25rem;
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .hero-bg-img {
+    object-position: 48% center;
+  }
+
+  .hero-overlay-sky-contrast {
+    background:
+      linear-gradient(180deg,
+        rgba(3, 29, 66, 0.82) 0%,
+        rgba(3, 29, 66, 0.52) 45%,
+        rgba(3, 29, 66, 0.25) 75%,
+        rgba(3, 29, 66, 0.55) 100%);
+  }
+
+  .hero-heading {
+    font-size: clamp(1.75rem, 7.5vw, 2.35rem);
+    line-height: 1.18;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-supporting-text {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-buttons-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.92rem;
+  }
+}

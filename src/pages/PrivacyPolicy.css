@@ -1,0 +1,501 @@
+/* ==========================================================================
+   ADR ENTERPRISES — Privacy Policy Page Styling
+   Clean, Professional Corporate Legal Layout
+   ========================================================================== */
+
+.privacy-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FFF7EF;
+  color: #10243C;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Top Navigation Bar
+   -------------------------------------------------------------------------- */
+
+.privacy-header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6, 43, 89, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.85rem 1.5rem;
+}
+
+.privacy-header-container {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.privacy-brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.privacy-brand-link .logo-img {
+  height: clamp(34px, 3.8vw, 42px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.privacy-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.btn-privacy-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  background: #FF6500;
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 101, 0, 0.35);
+  transition: all 0.22s ease;
+}
+
+.btn-privacy-back:hover {
+  background: #e05800;
+  transform: translateX(-2px);
+  box-shadow: 0 6px 16px rgba(255, 101, 0, 0.45);
+}
+
+.btn-privacy-print {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.15rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.86rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-privacy-print:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Banner
+   -------------------------------------------------------------------------- */
+
+.privacy-hero-banner {
+  background: linear-gradient(135deg, #031D42 0%, #062B59 100%);
+  color: #FFFFFF;
+  padding: clamp(3.5rem, 5vw, 5rem) 1.5rem 3rem 1.5rem;
+  border-bottom: 3px solid #FF6500;
+}
+
+.privacy-hero-container {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+}
+
+.privacy-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #A0AEC0;
+  margin-bottom: 1.25rem;
+}
+
+.privacy-breadcrumbs a {
+  color: #CBD5E0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.privacy-breadcrumbs a:hover {
+  color: #FF6500;
+}
+
+.breadcrumb-separator {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.breadcrumb-current {
+  color: #FF6500;
+  font-weight: 600;
+}
+
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 101, 0, 0.15);
+  border: 1px solid rgba(255, 101, 0, 0.45);
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  color: #FF8533;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF6500;
+}
+
+.privacy-main-heading {
+  font-family: 'Playfair Display', Georgia, serif, system-ui;
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 0.85rem 0;
+  line-height: 1.2;
+}
+
+.privacy-hero-lead {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: #C2D5ED;
+  max-width: 760px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Layout with Table of Contents Sidebar
+   -------------------------------------------------------------------------- */
+
+.privacy-layout-container {
+  width: min(100% - 48px, 1280px);
+  margin: 2.5rem auto 4rem auto;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.privacy-toc-sidebar {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.toc-card {
+  background: #FFFFFF;
+  border: 1px solid #E6ECF5;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(6, 43, 89, 0.05);
+}
+
+.toc-title {
+  color: #062B59;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid #FF6500;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.toc-list a {
+  color: #4A5568;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  text-decoration: none;
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.toc-list a:hover {
+  background: #FFF5EB;
+  color: #FF6500;
+  padding-left: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Policy Document Content Body
+   -------------------------------------------------------------------------- */
+
+.privacy-document-content {
+  background: #FFFFFF;
+  border: 1px solid #E6ECF5;
+  border-radius: 20px;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-shadow: 0 8px 30px rgba(6, 43, 89, 0.06);
+}
+
+.policy-section {
+  padding-bottom: 2.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid #EDF2F7;
+}
+
+.policy-section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.policy-heading {
+  color: #062B59;
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 0 0 1rem 0;
+  scroll-margin-top: 6rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.policy-subheading {
+  color: #062B59;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 1.35rem 0 0.65rem 0;
+}
+
+.policy-document-content p {
+  color: #334155;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.policy-document-content p strong {
+  color: #062B59;
+}
+
+.policy-list,
+.policy-ordered-list {
+  color: #334155;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  margin: 0 0 1.25rem 1.5rem;
+}
+
+.policy-list li,
+.policy-ordered-list li {
+  margin-bottom: 0.45rem;
+}
+
+.policy-alert-box {
+  background: #FFF5EB;
+  border-left: 4px solid #FF6500;
+  padding: 0.85rem 1.15rem;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 1.25rem;
+  color: #9C3800;
+  font-size: 0.95rem;
+}
+
+/* Contact Card in Section 14 */
+.policy-contact-card {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 1.75rem;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-company-title {
+  color: #062B59;
+  font-size: 1.35rem;
+  font-weight: 800;
+  border-bottom: 2px solid #FF6500;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.contact-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.meta-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.contact-meta-row strong {
+  color: #062B59;
+}
+
+.contact-meta-row a {
+  color: #FF6500;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-meta-row a:hover {
+  text-decoration: underline;
+}
+
+.contact-meta-row code {
+  background: #EDF2F7;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-family: inherit;
+  color: #062B59;
+  font-weight: 700;
+}
+
+/* Bottom Actions */
+.policy-bottom-actions {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #EDF2F7;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-privacy-back.bottom {
+  padding: 0.75rem 1.85rem;
+  font-size: 0.96rem;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.privacy-page-footer {
+  margin-top: auto;
+  background: #031D42;
+  color: #A0AEC0;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.privacy-footer-inner {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+}
+
+.footer-subtext {
+  color: #CBD5E0;
+  font-size: 0.82rem;
+  margin-top: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .privacy-layout-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .privacy-toc-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .privacy-header-bar {
+    padding: 0.75rem 1rem;
+  }
+
+  .privacy-hero-banner {
+    padding: 2.5rem 1rem 2rem 1rem;
+  }
+
+  .privacy-layout-container {
+    width: 100%;
+    padding: 0 1rem;
+    margin: 1.5rem auto 3rem auto;
+  }
+
+  .privacy-document-content {
+    padding: 1.5rem 1.15rem;
+    border-radius: 14px;
+  }
+
+  .policy-heading {
+    font-size: 1.3rem;
+  }
+
+  .policy-contact-card {
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print Stylesheet
+   -------------------------------------------------------------------------- */
+
+@media print {
+  .privacy-header-bar,
+  .privacy-toc-sidebar,
+  .policy-bottom-actions,
+  .btn-privacy-print,
+  .btn-privacy-back {
+    display: none !important;
+  }
+
+  .privacy-page {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .privacy-hero-banner {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+    padding: 1rem 0 !important;
+  }
+
+  .privacy-main-heading {
+    color: #000000 !important;
+  }
+
+  .privacy-layout-container {
+    grid-template-columns: 1fr !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .privacy-document-content {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

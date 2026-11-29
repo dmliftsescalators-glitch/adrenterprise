@@ -1,0 +1,669 @@
+/* ==========================================================================
+   ADR ENTERPRISES — Contact Us Section Styling
+   Pixel-Perfect Match for Approved Contact Design & Responsive Requirements
+   ========================================================================== */
+
+.contact-section {
+  width: 100%;
+  min-height: auto;
+  padding: clamp(60px, 7vw, 110px) 20px;
+  background-color: #FFF7EF;
+  color: #10243C;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.contact-container {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   1. SECTION HEADER
+   -------------------------------------------------------------------------- */
+.contact-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(36px, 5vw, 56px) auto;
+}
+
+.contact-eyebrow {
+  display: inline-block;
+  color: #FF6500;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.contact-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  color: #062B59;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem 0;
+}
+
+.contact-subtitle {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+  color: #596579;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.contact-subtitle .brand-accent {
+  color: #062B59;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   2. TWO-COLUMN MAIN GRID
+   -------------------------------------------------------------------------- */
+.contact-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: stretch;
+}
+
+.contact-main-grid > * {
+  min-width: 0;
+}
+
+/* Left: Industrial Photography */
+.contact-image-wrap {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(6, 43, 89, 0.08);
+  background-color: #031D42;
+  position: relative;
+}
+
+.contact-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 0.5s ease;
+}
+
+.contact-image-wrap:hover .contact-image {
+  transform: scale(1.03);
+}
+
+/* Right: Contact Enquiry Form Card */
+.contact-form-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: clamp(24px, 3.5vw, 40px);
+  box-shadow: 0 12px 36px rgba(6, 43, 89, 0.07);
+  border: 1px solid rgba(6, 43, 89, 0.05);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-card-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  font-weight: 700;
+  color: #062B59;
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.01em;
+}
+
+/* Form Layout */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.form-row-two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.form-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #10243C;
+}
+
+.req-asterisk {
+  color: #FF6500;
+  font-weight: 700;
+}
+
+.opt-tag {
+  color: #7A8CA4;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* Inputs & Textareas */
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #FFFFFF;
+  border: 1px solid #D8E2EE;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 0.92rem;
+  color: #10243C;
+  transition: all 0.22s ease;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #9AA8BC;
+  font-size: 0.88rem;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #FF6500;
+  box-shadow: 0 0 0 3px rgba(255, 101, 0, 0.15);
+}
+
+.form-input.is-invalid,
+.form-select.is-invalid,
+.form-textarea.is-invalid {
+  border-color: #E53E3E;
+  background-color: #FFF8F8;
+}
+
+.form-input.is-invalid:focus,
+.form-select.is-invalid:focus,
+.form-textarea.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.15);
+}
+
+.form-error-msg {
+  color: #D32F2F;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+
+/* Custom Select Dropdown */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  background-color: #FFFFFF;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #596579;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.select-arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Honeypot hidden field */
+.form-honeypot {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+/* Slide to Commit Container */
+.contact-slide-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.65rem;
+}
+
+.contact-slide-btn {
+  box-shadow: 0 6px 22px rgba(6, 43, 89, 0.18);
+  border-radius: 28px;
+}
+
+/* Submit Button */
+.btn-contact-submit {
+  width: 100%;
+  padding: 0.95rem 2rem;
+  background-color: #FF6500;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255, 101, 0, 0.32);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-contact-submit:hover:not(:disabled) {
+  background-color: #e05800;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 101, 0, 0.45);
+}
+
+.btn-contact-submit:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-loading-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.spinner-icon {
+  width: 20px;
+  height: 20px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-alert-error {
+  background-color: #FFF5F5;
+  border: 1px solid #FEB2B2;
+  color: #C53030;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+/* Success State */
+.contact-success-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(46, 175, 125, 0.12);
+  color: #2EAF7D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem auto;
+}
+
+.success-icon-wrap svg {
+  width: 32px;
+  height: 32px;
+}
+
+.success-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  color: #062B59;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+}
+
+.success-desc {
+  font-size: 0.98rem;
+  color: #596579;
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.success-desc .text-orange {
+  color: #FF6500;
+  font-weight: 700;
+}
+
+.success-meta-box {
+  background-color: #F8FAFD;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+.meta-text {
+  font-size: 0.88rem;
+  color: #4A5568;
+  margin: 0 0 0.65rem 0;
+  line-height: 1.55;
+}
+
+.meta-contact-hint {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0;
+}
+
+.meta-link {
+  color: #FF6500;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.meta-link:hover {
+  text-decoration: underline;
+}
+
+.btn-success-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.85rem;
+  background-color: #062B59;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.btn-success-reset:hover {
+  background-color: #FF6500;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   3. THREE HORIZONTALLY ALIGNED INFORMATION CARDS
+   -------------------------------------------------------------------------- */
+.contact-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.5vw, 24px);
+  margin-top: clamp(36px, 4vw, 48px);
+}
+
+.contact-info-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 1.25rem 1.65rem;
+  box-shadow: 0 4px 20px rgba(6, 43, 89, 0.05);
+  border: 1px solid rgba(6, 43, 89, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.interactive-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 26px rgba(6, 43, 89, 0.1);
+  border-color: rgba(255, 101, 0, 0.3);
+}
+
+.info-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #FF6500;
+  color: #FF6500;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.info-icon-badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+.interactive-card:hover .info-icon-badge {
+  background-color: #FF6500;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(255, 101, 0, 0.35);
+}
+
+.info-card-divider {
+  width: 1px;
+  height: 48px;
+  background-color: #E2E8F0;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.info-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.info-card-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #062B59;
+  margin: 0 0 0.15rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.action-hint {
+  font-size: 0.76rem;
+  color: #FF6500;
+  font-weight: 600;
+}
+
+.info-card-value {
+  font-size: 0.88rem;
+  color: #596579;
+  margin: 0;
+}
+
+.info-card-value.address-value {
+  white-space: normal;
+  line-height: 1.45;
+  font-size: 0.82rem;
+  color: #4A5568;
+}
+
+.contact-office-entry {
+  margin-top: 0.35rem;
+}
+
+.contact-office-entry + .contact-office-entry {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.contact-office-tag {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #FF6500;
+  margin-bottom: 0.15rem;
+}
+
+.contact-address-link {
+  font-size: 0.81rem;
+  color: #4A5568;
+  line-height: 1.45;
+  text-decoration: none;
+  display: block;
+  transition: color 0.2s ease;
+}
+
+.contact-address-link:hover {
+  color: #FF6500;
+  text-decoration: underline;
+}
+
+.info-card-value.phone-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #062B59;
+}
+
+.email-link {
+  font-size: 0.82rem;
+  color: #062B59;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+  word-break: break-all;
+}
+
+.email-link:hover {
+  color: #FF6500;
+  text-decoration: underline;
+}
+
+.contact-sub-hint,
+.contact-gstin-hint {
+  font-size: 0.74rem;
+  color: #718096;
+  margin-top: 0.15rem;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   4. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .contact-main-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 32px;
+  }
+
+  .contact-image-wrap {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .contact-image-wrap {
+    min-height: 320px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .contact-cards-row {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-section {
+    padding: 50px 16px;
+  }
+
+  .form-row-two {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .contact-form-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .contact-cards-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .contact-info-card {
+    padding: 1rem 1.25rem;
+  }
+
+  .btn-contact-submit {
+    font-size: 1rem;
+    padding: 0.85rem 1.5rem;
+  }
+}

@@ -1,0 +1,97 @@
+/* ==========================================================================
+   ADR ENTERPRISES — Global Design System & Reset
+   ========================================================================== */
+
+:root {
+  /* Brand Colours */
+  --color-primary-navy: #062B59;
+  --color-deep-navy: #031D42;
+  --color-accent-orange: #FF6500;
+  --color-warm-ivory: #FFF7EF;
+  --color-white: #FFFFFF;
+  --color-body-text: #46566A;
+
+  /* Typography */
+  --font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-heading: 'Playfair Display', Georgia, serif;
+}
+
+/* Universal Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Smooth Scrolling & Section Viewport Alignment */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Ensure each section fits the screen cleanly without previous section bleed */
+section,
+.hero-section,
+.cinematic-about-section,
+.services-section,
+.products-section,
+.partnerships-section,
+.contact-section {
+  scroll-margin-top: 0 !important;
+}
+
+/* Base Body Styles */
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-deep-navy);
+  color: var(--color-white);
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image & Media Reset */
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  display: block;
+}
+
+/* Standard Reusable Container */
+.container {
+  width: min(100% - 40px, 1200px);
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 32px, 1200px);
+  }
+}
+
+/* Section Baseline */
+section {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Link & Button baseline */
+a {
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
