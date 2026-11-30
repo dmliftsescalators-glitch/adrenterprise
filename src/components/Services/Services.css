@@ -6,7 +6,7 @@
   position: relative;
   width: 100%;
   background-color: #FFF7EF;
-  padding: clamp(95px, 12.5vh, 115px) 1.5rem clamp(20px, 2.5vh, 32px);
+  padding: clamp(100px, 13.5vh, 120px) 1.5rem clamp(20px, 2.5vh, 32px);
   overflow: hidden;
 }
 

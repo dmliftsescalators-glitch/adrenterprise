@@ -16,7 +16,7 @@
    -------------------------------------------------------------------------- */
 .footer-pre-cta {
   background-color: #FFF7EF;
-  padding: clamp(3.5rem, 5vw, 5rem) 1.5rem clamp(4rem, 6vw, 5.5rem) 1.5rem;
+  padding: clamp(38px, 5vh, 56px) 1.5rem clamp(36px, 4.8vh, 52px) 1.5rem;
   box-sizing: border-box;
   position: relative;
   z-index: 5;
@@ -204,7 +204,7 @@
   z-index: 3;
   width: min(100% - 32px, 1360px);
   margin: 0 auto;
-  padding: clamp(4.5rem, 6vw, 5.5rem) 1rem clamp(3rem, 4vw, 4rem) 1rem;
+  padding: clamp(40px, 5.2vh, 56px) 1rem clamp(24px, 3.2vh, 36px) 1rem;
   display: grid;
   grid-template-columns: 1.15fr 1px 1.25fr 1px 1.15fr;
   align-items: center;
