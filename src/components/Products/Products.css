@@ -458,50 +458,66 @@
 
 .switchgear-partner-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: #F8FAFC;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 14px;
+  background: #FFFFFF;
   border: 1.5px solid #E2E8F0;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
-  text-align: left;
+  text-align: center;
   transition: all 0.2s ease;
 }
 
 .switchgear-partner-card:hover {
   border-color: #FF6500;
-  background: #FFFFFF;
+  background: #FFFBF7;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(6, 43, 89, 0.06);
 }
 
 .switchgear-partner-card.active {
   border-color: #FF6500;
   background: #FFF9F5;
-  box-shadow: 0 2px 10px rgba(255, 101, 0, 0.12);
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.14);
+}
+
+.switchgear-partner-logo-wrap {
+  width: 100%;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .switchgear-partner-logo {
-  width: 68px;
-  height: 36px;
+  max-width: 150px;
+  max-height: 48px;
+  width: auto;
+  height: auto;
   object-fit: contain;
-  flex-shrink: 0;
+  display: block;
 }
 
 .switchgear-partner-meta {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 2px;
   min-width: 0;
 }
 
 .switchgear-partner-meta strong {
   color: #062B59;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
 .switchgear-partner-meta small {
   color: #64748B;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
 }
 
 /* Brand Metadata Strip for DG Sets & Sintex */

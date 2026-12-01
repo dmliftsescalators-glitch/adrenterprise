@@ -176,9 +176,8 @@ export default function ProductsSection() {
           : ''
         const brandStr =
           prod.availableBrands?.join(' / ') || prod.brand || 'ADR Verified Supply'
-        const messageText = `Enquiry regarding: ${
-          prod.fullName || prod.name
-        }${ratingStr} (Brand: ${brandStr}). Please share technical specifications, pricing, and delivery availability.`
+        const messageText = `Enquiry regarding: ${prod.fullName || prod.name
+          }${ratingStr} (Brand: ${brandStr}). Please share technical specifications, pricing, and delivery availability.`
 
         const nativeTextareaSetter = Object.getOwnPropertyDescriptor(
           window.HTMLTextAreaElement.prototype,
@@ -329,116 +328,116 @@ export default function ProductsSection() {
               activeCategoryId === 'cables' ||
               activeCategoryId === 'dg-sets' ||
               brandFilterOptions) && (
-              <div className="display-controls-bar">
-                {activeCategoryId === 'lighting' && (
-                  <div
-                    className="subcategory-tabs-list"
-                    role="tablist"
-                    aria-label="Lighting subcategories"
-                  >
-                    {lightingDivisions.map((div) => {
-                      const isTabActive = activeLightingTab === div.id
-                      return (
-                        <button
-                          key={div.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isTabActive}
-                          className={`subcategory-tab-btn ${isTabActive ? 'active' : ''}`}
-                          onClick={() => {
-                            setActiveLightingTab(div.id)
-                            setSelectedBrand('all')
-                          }}
-                        >
-                          {div.name}
-                        </button>
-                      )
-                    })}
-                  </div>
-                )}
-
-                {activeCategoryId === 'cables' && (
-                  <div
-                    className="subcategory-tabs-list"
-                    role="tablist"
-                    aria-label="Wires and cables subcategories"
-                  >
-                    {cableDivisions.map((div) => {
-                      const isTabActive = activeCableTab === div.id
-                      return (
-                        <button
-                          key={div.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isTabActive}
-                          className={`subcategory-tab-btn ${isTabActive ? 'active' : ''}`}
-                          onClick={() => {
-                            setActiveCableTab(div.id)
-                            setSelectedBrand('all')
-                          }}
-                        >
-                          {div.name}
-                        </button>
-                      )
-                    })}
-                  </div>
-                )}
-
-                {activeCategoryId === 'dg-sets' && (
-                  <div
-                    className="subcategory-tabs-list"
-                    role="tablist"
-                    aria-label="DG Sets capacity segments"
-                  >
-                    {dgSubcategoryTabs.map((tab) => {
-                      const isTabActive = activeDgTab === tab.id
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isTabActive}
-                          className={`subcategory-tab-btn ${isTabActive ? 'active' : ''}`}
-                          onClick={() => setActiveDgTab(tab.id)}
-                        >
-                          {tab.name}
-                        </button>
-                      )
-                    })}
-                  </div>
-                )}
-
-                {/* Brand Filter Chips when verified partner brands exist */}
-                {brandFilterOptions && (
-                  <div
-                    className="brand-filter-pills"
-                    role="group"
-                    aria-label="Filter by verified brand"
-                  >
-                    <button
-                      type="button"
-                      className={`brand-filter-chip ${selectedBrand === 'all' ? 'active' : ''}`}
-                      onClick={() => setSelectedBrand('all')}
+                <div className="display-controls-bar">
+                  {activeCategoryId === 'lighting' && (
+                    <div
+                      className="subcategory-tabs-list"
+                      role="tablist"
+                      aria-label="Lighting subcategories"
                     >
-                      All Brands
-                    </button>
-                    {brandFilterOptions.map((brand) => (
+                      {lightingDivisions.map((div) => {
+                        const isTabActive = activeLightingTab === div.id
+                        return (
+                          <button
+                            key={div.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isTabActive}
+                            className={`subcategory-tab-btn ${isTabActive ? 'active' : ''}`}
+                            onClick={() => {
+                              setActiveLightingTab(div.id)
+                              setSelectedBrand('all')
+                            }}
+                          >
+                            {div.name}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
+
+                  {activeCategoryId === 'cables' && (
+                    <div
+                      className="subcategory-tabs-list"
+                      role="tablist"
+                      aria-label="Wires and cables subcategories"
+                    >
+                      {cableDivisions.map((div) => {
+                        const isTabActive = activeCableTab === div.id
+                        return (
+                          <button
+                            key={div.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isTabActive}
+                            className={`subcategory-tab-btn ${isTabActive ? 'active' : ''}`}
+                            onClick={() => {
+                              setActiveCableTab(div.id)
+                              setSelectedBrand('all')
+                            }}
+                          >
+                            {div.name}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
+
+                  {activeCategoryId === 'dg-sets' && (
+                    <div
+                      className="subcategory-tabs-list"
+                      role="tablist"
+                      aria-label="DG Sets capacity segments"
+                    >
+                      {dgSubcategoryTabs.map((tab) => {
+                        const isTabActive = activeDgTab === tab.id
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isTabActive}
+                            className={`subcategory-tab-btn ${isTabActive ? 'active' : ''}`}
+                            onClick={() => setActiveDgTab(tab.id)}
+                          >
+                            {tab.name}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
+
+                  {/* Brand Filter Chips when verified partner brands exist */}
+                  {brandFilterOptions && (
+                    <div
+                      className="brand-filter-pills"
+                      role="group"
+                      aria-label="Filter by verified brand"
+                    >
                       <button
-                        key={brand}
                         type="button"
-                        className={`brand-filter-chip ${selectedBrand === brand ? 'active' : ''}`}
-                        onClick={() =>
-                          setSelectedBrand(selectedBrand === brand ? 'all' : brand)
-                        }
-                        aria-pressed={selectedBrand === brand}
+                        className={`brand-filter-chip ${selectedBrand === 'all' ? 'active' : ''}`}
+                        onClick={() => setSelectedBrand('all')}
                       >
-                        {brand}
+                        All Brands
                       </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+                      {brandFilterOptions.map((brand) => (
+                        <button
+                          key={brand}
+                          type="button"
+                          className={`brand-filter-chip ${selectedBrand === brand ? 'active' : ''}`}
+                          onClick={() =>
+                            setSelectedBrand(selectedBrand === brand ? 'all' : brand)
+                          }
+                          aria-pressed={selectedBrand === brand}
+                        >
+                          {brand}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
 
             {/* Official Switchgear Brands Banner (IndoAsian, C&S, L&T) */}
             {activeCategoryId === 'switchgear' && (
@@ -468,11 +467,13 @@ export default function ProductsSection() {
                         }
                         aria-pressed={isBrandActive}
                       >
-                        <img
-                          src={b.logo}
-                          alt={`${b.name} Logo`}
-                          className="switchgear-partner-logo"
-                        />
+                        <span className="switchgear-partner-logo-wrap">
+                          <img
+                            src={b.logo}
+                            alt={`${b.name} Logo`}
+                            className="switchgear-partner-logo"
+                          />
+                        </span>
                         <span className="switchgear-partner-meta">
                           <strong>{b.name}</strong>
                           <small>{b.tagline}</small>
@@ -495,12 +496,12 @@ export default function ProductsSection() {
             {['electrical-enclosures', 'electrical-installation-support', 'industrial-frp-smc'].includes(
               activeCategoryId
             ) && (
-              <div className="category-meta-line">
-                <span className="meta-pill-brand meta-pill-sintex">
-                  {activeCategory.subtitle || 'Sintex FRP & SMC Range'}
-                </span>
-              </div>
-            )}
+                <div className="category-meta-line">
+                  <span className="meta-pill-brand meta-pill-sintex">
+                    {activeCategory.subtitle || 'Sintex FRP & SMC Range'}
+                  </span>
+                </div>
+              )}
 
             {/* Dynamic Product Cards Grid */}
             <div
@@ -529,9 +530,8 @@ export default function ProductsSection() {
                         {prod.availableBrands.map((b) => (
                           <span
                             key={b}
-                            className={`card-brand-tag ${
-                              selectedBrand === b ? 'active' : ''
-                            }`}
+                            className={`card-brand-tag ${selectedBrand === b ? 'active' : ''
+                              }`}
                           >
                             {b}
                           </span>
