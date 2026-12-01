@@ -1,5 +1,7 @@
 import React from 'react'
 import SlideCommit from '../common/SlideCommit/SlideCommit'
+import civilConstructionImg from '../../assets/images/service-building-construction.jpg'
+import layoutDevImg from '../../assets/images/service-layout-development.jpg'
 import './Footer.css'
 
 export default function Footer({ onOpenPrivacy }) {
@@ -71,7 +73,7 @@ export default function Footer({ onOpenPrivacy }) {
             </div>
           </div>
 
-          {/* Right: 3 Showcase Photography Cards */}
+          {/* Right: 5 Showcase Photography Cards */}
           <div className="pre-cta-gallery">
             <div className="pre-cta-card">
               <img
@@ -91,6 +93,20 @@ export default function Footer({ onOpenPrivacy }) {
               <img
                 src="/images/footer/footer-cables.jpg"
                 alt="Heavy Duty Electrical Cable Reels and Coils"
+                loading="lazy"
+              />
+            </div>
+            <div className="pre-cta-card">
+              <img
+                src={civilConstructionImg}
+                alt="Civil Construction and Building Infrastructure"
+                loading="lazy"
+              />
+            </div>
+            <div className="pre-cta-card">
+              <img
+                src={layoutDevImg}
+                alt="Layout Development and Residential Infrastructure"
                 loading="lazy"
               />
             </div>
