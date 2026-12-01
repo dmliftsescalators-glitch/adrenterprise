@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { id: 'services', label: 'Our Services', href: '#services' },
   { id: 'products', label: 'Our Products', href: '#products' },
   { id: 'partnerships', label: 'Our Partnerships', href: '#partnerships' },
+  { id: 'clients', label: 'Our Clients', href: '#clients' },
   { id: 'contact', label: 'Contact', href: '#contact' }
 ]
 
@@ -42,7 +43,7 @@ export default function Navbar() {
 
   // Active section scroll spy
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'services', 'products', 'partnerships', 'contact']
+    const sectionIds = ['home', 'about', 'services', 'products', 'partnerships', 'clients', 'contact']
     const handleScroll = () => {
       const scrollY = window.scrollY + 120
       let current = 'home'

@@ -5,6 +5,7 @@ import AboutSection from './components/About/AboutSection'
 import ServicesSection from './components/Services/ServicesSection'
 import ProductsSection from './components/Products/ProductsSection'
 import PartnershipsSection from './components/Partnerships/PartnershipsSection'
+import ClientsSectorsSection from './components/ClientsSectors/ClientsSectorsSection'
 import ContactSection from './components/Contact/ContactSection'
 import Footer from './components/Footer/Footer'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -54,6 +55,7 @@ function App() {
       <ServicesSection />
       <ProductsSection />
       <PartnershipsSection />
+      <ClientsSectorsSection />
       <ContactSection />
       <Footer onOpenPrivacy={openPrivacyPolicy} />
     </main>
