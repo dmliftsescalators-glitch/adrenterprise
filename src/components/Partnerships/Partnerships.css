@@ -151,20 +151,16 @@
   width: 100%;
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 1) 4%,
-    rgba(0, 0, 0, 1) 96%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 1) 4%,
-    rgba(0, 0, 0, 1) 96%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 1) 4%,
+      rgba(0, 0, 0, 1) 96%,
+      transparent 100%);
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 1) 4%,
+      rgba(0, 0, 0, 1) 96%,
+      transparent 100%);
   padding: 10px 0;
 }
 
@@ -187,6 +183,7 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -196,6 +193,7 @@
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0);
   }
@@ -235,8 +233,8 @@
   position: relative;
   overflow: hidden;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.28s ease;
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease;
 }
 
 .brand-card-accent-bar {
@@ -346,12 +344,10 @@
 .partnerships-divider .divider-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(
-    to right,
-    rgba(255, 101, 0, 0.05),
-    rgba(255, 101, 0, 0.4) 50%,
-    rgba(255, 101, 0, 0.05)
-  );
+  background: linear-gradient(to right,
+      rgba(255, 101, 0, 0.05),
+      rgba(255, 101, 0, 0.4) 50%,
+      rgba(255, 101, 0, 0.05));
 }
 
 .partnerships-divider .divider-pill {
@@ -514,6 +510,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -537,6 +534,7 @@
     transform: translateY(20px) scale(0.96);
     opacity: 0;
   }
+
   to {
     transform: translateY(0) scale(1);
     opacity: 1;
@@ -722,6 +720,7 @@
    Accessibility: Reduced Motion
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+
   .carousel-track.scroll-left,
   .carousel-track.scroll-right {
     animation: none !important;
@@ -803,7 +802,8 @@
 @media (max-width: 768px) {
   .partnerships-section {
     min-height: auto;
-    padding: 88px 14px 44px;
+    padding: 24px 14px 28px;
+    scroll-margin-top: 76px;
   }
 
   .partnerships-header {

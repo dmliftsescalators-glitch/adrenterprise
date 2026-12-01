@@ -352,7 +352,8 @@
 /* Mobile below 768px: 1 card per row, stacked image above text */
 @media (max-width: 767px) {
   .clients-section {
-    padding: 88px 14px 40px;
+    padding: 24px 14px 28px;
+    scroll-margin-top: 76px;
   }
 
   .client-orgs-panel {

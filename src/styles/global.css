@@ -38,7 +38,16 @@ section,
 .partnerships-section,
 .clients-section,
 .contact-section {
-  scroll-margin-top: 0 !important;
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .products-section,
+  .partnerships-section,
+  .clients-section,
+  .contact-section {
+    scroll-margin-top: 76px;
+  }
 }
 
 /* Base Body Styles */

@@ -1136,7 +1136,8 @@
 /* Mobile: Below 768px -> Top Category Dropdown/Selector, 1 card per row */
 @media (max-width: 767px) {
   .products-section {
-    padding: 96px 14px 40px;
+    padding: 24px 14px 28px;
+    scroll-margin-top: 76px;
   }
 
   .products-sidebar {
