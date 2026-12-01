@@ -1,4 +1,5 @@
 import React from 'react'
+import heroCombinedWebp from '../assets/images/hero-combined-bg.webp'
 import heroCombinedBg from '../assets/images/hero-combined-bg.jpg'
 import './Hero.css'
 
@@ -30,11 +31,13 @@ export default function Hero() {
       {/* Background Media & Cinematic Overlays */}
       <div className="hero-bg-container" aria-hidden="true">
         <picture>
+          <source srcSet={heroCombinedWebp} type="image/webp" />
           <source srcSet={heroCombinedBg} type="image/jpeg" />
           <img
             src={heroCombinedBg}
             alt="ADR Enterprises Civil Construction, Layout Development and Electrical Infrastructure"
             className="hero-bg-img"
+            decoding="sync"
             fetchPriority="high"
           />
         </picture>
