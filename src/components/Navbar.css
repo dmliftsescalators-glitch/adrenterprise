@@ -1,5 +1,6 @@
 /* ==========================================================================
    ADR ENTERPRISES — Top Navigation Bar Styling
+   Split Header: Standalone Left Logo + Right Dark Navy Navigation Pill
    ========================================================================== */
 
 .navbar-header {
@@ -7,75 +8,100 @@
   top: 0;
   left: 0;
   width: 100%;
-  padding-top: 1.15rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.7rem;
   z-index: 1000;
   pointer-events: none;
+  transition: background 0.3s ease;
 }
 
-.navbar {
-  pointer-events: auto;
+.navbar-header.over-light {
+  background: linear-gradient(
+    to bottom,
+    #FFF7EF 0%,
+    #FFF7EF 76%,
+    rgba(255, 247, 239, 0) 100%
+  );
+}
+
+.navbar-inner {
+  pointer-events: none;
   width: min(100% - 48px, 1440px);
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.55rem 1.75rem;
-  background: rgba(3, 29, 66, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 50px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  gap: clamp(18px, 2.4vw, 38px);
   position: relative;
-  transition: all 0.3s ease;
 }
 
-/* Brand & Logo Group */
-.nav-brand-group {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  flex-shrink: 0;
-}
-
+/* Standalone Left Brand Logo (Outside Navigation Box) */
 .nav-brand-link {
+  pointer-events: auto;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+  padding: 0;
+  position: relative;
 }
 
 .logo-container {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   user-select: none;
 }
 
 .logo-img {
-  height: clamp(54px, 5.5vw, 68px);
+  height: clamp(64px, 5.4vw, 80px);
   width: auto;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
-  transition: transform 0.25s ease;
+  filter: drop-shadow(0 2px 8px rgba(6, 43, 89, 0.14));
+  transition: transform 0.25s ease, filter 0.3s ease;
 }
 
-.logo-img:hover {
+.navbar-header.over-dark .logo-img {
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.65))
+    drop-shadow(0 3px 10px rgba(0, 0, 0, 0.3));
+}
+
+.nav-brand-link:hover .logo-img {
   transform: scale(1.03);
 }
 
-.nav-divider {
-  width: 1px;
-  height: 32px;
-  background-color: rgba(255, 255, 255, 0.25);
+/* Right-Side Dark Navy Rounded Navigation Container */
+.navbar {
+  pointer-events: auto;
+  flex: 1 1 auto;
+  max-width: 1180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.85rem, 1.5vw, 1.75rem);
+  padding: 0.48rem 0.55rem 0.48rem clamp(1.35rem, 2.2vw, 2.35rem);
+  background: rgba(3, 30, 68, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  box-shadow: 0 8px 28px rgba(3, 24, 56, 0.28);
+  position: relative;
+  transition: all 0.3s ease;
 }
 
 /* Desktop Links */
 .nav-links {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex: 1 1 auto;
   list-style: none;
-  gap: clamp(0.95rem, 1.55vw, 1.85rem);
+  gap: clamp(0.75rem, 1.35vw, 1.65rem);
   margin: 0;
   padding: 0;
 }
@@ -87,12 +113,12 @@
 .nav-link {
   color: #FFFFFF;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   transition: color 0.2s ease;
   position: relative;
-  padding: 0.5rem 0;
+  padding: 0.48rem 0;
   display: inline-block;
   white-space: nowrap;
 }
@@ -114,7 +140,7 @@
   height: 2.5px;
   background-color: #FF6500;
   border-radius: 2px;
-  box-shadow: 0 2px 6px rgba(255, 101, 0, 0.5);
+  box-shadow: 0 2px 6px rgba(255, 101, 0, 0.55);
 }
 
 /* Nav Actions (CTA Button) */
@@ -124,58 +150,21 @@
   flex-shrink: 0;
 }
 
-.btn-nav-quote {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  background: #FF6500;
-  color: #FFFFFF;
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 0.65rem 1.35rem;
-  border-radius: 9999px;
-  box-shadow: 0 4px 16px rgba(255, 101, 0, 0.4);
-  transition: all 0.25s ease;
-  border: none;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.btn-nav-quote:hover {
-  background: #e55a00;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(255, 101, 0, 0.55);
-}
-
-.btn-quote-icon {
-  width: 16px;
-  height: 16px;
-}
-
-.btn-arrow-icon {
-  width: 15px;
-  height: 15px;
-  transition: transform 0.2s ease;
-}
-
-.btn-nav-quote:hover .btn-arrow-icon {
-  transform: translateX(3px);
-}
-
 /* Slide to Quote Button in Navbar */
 .nav-slide-btn {
-  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  box-shadow: 0 0 18px rgba(255, 101, 0, 0.42), 0 4px 14px rgba(3, 29, 66, 0.35);
+  border: 1px solid rgba(255, 101, 0, 0.42);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-slide-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(255, 101, 0, 0.5);
+  box-shadow: 0 0 22px rgba(255, 101, 0, 0.58), 0 6px 18px rgba(3, 29, 66, 0.45);
 }
 
 .mobile-slide-btn {
+  border-radius: 9999px;
   box-shadow: 0 6px 18px rgba(255, 101, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
@@ -184,9 +173,9 @@
 .nav-hamburger {
   display: none;
   flex-direction: column;
-  justify-content: space-around;
-  width: 28px;
-  height: 24px;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -203,7 +192,7 @@
 }
 
 .nav-hamburger.open .hamburger-line:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
+  transform: translateY(7.75px) rotate(45deg);
 }
 
 .nav-hamburger.open .hamburger-line:nth-child(2) {
@@ -211,7 +200,7 @@
 }
 
 .nav-hamburger.open .hamburger-line:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
+  transform: translateY(-7.75px) rotate(-45deg);
 }
 
 /* Mobile Drawer */
@@ -223,43 +212,63 @@
    Responsive Breakpoints
    ========================================================================== */
 
+/* Compact Laptop / Landscape Tablet (961px - 1180px) */
 @media (max-width: 1180px) {
-  .navbar {
+  .navbar-inner {
     width: min(100% - 32px, 1440px);
-    padding: 0.55rem 1.05rem;
+    gap: 16px;
   }
 
-  .nav-divider {
-    display: none;
+  .logo-img {
+    height: 60px;
+  }
+
+  .navbar {
+    padding: 0.42rem 0.45rem 0.42rem 1.2rem;
+    gap: 0.75rem;
   }
 
   .nav-links {
-    gap: 0.85rem;
+    gap: 0.65rem;
   }
 
   .nav-link {
-    font-size: 0.83rem;
+    font-size: 0.82rem;
   }
 
   .nav-slide-btn {
-    transform: scale(0.9);
+    transform: scale(0.88);
     transform-origin: right center;
+    margin-left: -14px;
   }
 }
 
-@media (max-width: 900px) {
+/* Portrait Tablet & Mobile (max-width: 960px) */
+@media (max-width: 960px) {
+  .navbar-inner {
+    width: min(100% - 32px, 1440px);
+    gap: 12px;
+  }
+
+  .logo-img {
+    height: 60px;
+  }
+
   .nav-links,
-  .nav-actions,
-  .nav-divider {
+  .nav-actions {
     display: none;
+  }
+
+  .navbar {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0.78rem 0.95rem;
+    border-radius: 9999px;
+    gap: 0;
   }
 
   .nav-hamburger {
     display: flex;
-  }
-
-  .navbar {
-    border-radius: 16px;
   }
 
   .mobile-drawer {
@@ -273,7 +282,7 @@
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 18px;
-    padding: 1.5rem 1.25rem;
+    padding: 1.4rem 1.25rem;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
     opacity: 0;
     transform: translateY(-10px);
@@ -316,26 +325,28 @@
     display: flex;
     justify-content: center;
   }
-
-  .btn-nav-quote.mobile {
-    width: 100%;
-    justify-content: center;
-    padding: 0.85rem 1.5rem;
-    font-size: 1rem;
-  }
 }
 
 @media (max-width: 480px) {
   .navbar-header {
-    padding-top: 0.75rem;
+    padding-top: 0.65rem;
   }
 
-  .navbar {
+  .navbar-inner {
     width: min(100% - 24px, 1440px);
-    padding: 0.6rem 1rem;
   }
 
   .logo-img {
-    height: 44px;
+    height: 56px;
+  }
+
+  .navbar {
+    padding: 0.72rem 0.88rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .logo-img {
+    height: 50px;
   }
 }

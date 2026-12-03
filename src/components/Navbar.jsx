@@ -68,75 +68,88 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const isOverDarkSection = activeSection === 'home' || activeSection === 'about'
+
   return (
-    <header className="navbar-header">
-      <nav className="navbar" aria-label="Main Navigation">
-        {/* Left: Brand Logo */}
-        <div className="nav-brand-group">
-          <a href="#home" className="nav-brand-link" onClick={(e) => handleNavClick(e, 'home')} aria-label="ADR Enterprises Home">
-            <Logo />
-          </a>
-          <span className="nav-divider" aria-hidden="true"></span>
-        </div>
-
-        {/* Center: Desktop Navigation Links */}
-        <ul className="nav-links">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.id} className="nav-item">
-              <a
-                href={item.href}
-                className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
-                onClick={(e) => handleNavClick(e, item.id)}
-                aria-current={activeSection === item.id ? 'page' : undefined}
-              >
-                {item.label}
-                {activeSection === item.id && (
-                  <span className="active-indicator" aria-hidden="true"></span>
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Right: CTA Quote Button */}
-        <div className="nav-actions">
-          <SlideCommit
-            label="Slide for Quote"
-            doneLabel="Opening..."
-            onConfirm={() => {
-              return new Promise((resolve) => {
-                const el = document.getElementById('contact')
-                if (el) {
-                  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                }
-                setTimeout(resolve, 600)
-              })
-            }}
-            trackColor="rgba(3, 29, 66, 0.95)"
-            handleColor="#FF6500"
-            successColor="#16A34A"
-            width={185}
-            height={42}
-            radius={21}
-            speed={55}
-            className="nav-slide-btn"
-          />
-        </div>
-
-        {/* Mobile Menu Hamburger Toggle */}
-        <button
-          className={`nav-hamburger ${isMobileMenuOpen ? 'open' : ''}`}
-          onClick={toggleMobileMenu}
-          aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Menu'}
-          aria-expanded={isMobileMenuOpen}
+    <header className={`navbar-header ${isOverDarkSection ? 'over-dark' : 'over-light'}`}>
+      <div className="navbar-inner">
+        {/* Left: Standalone ADR Enterprises Logo (Outside Navigation Pill) */}
+        <a
+          href="#home"
+          className="nav-brand-link"
+          onClick={(e) => handleNavClick(e, 'home')}
+          aria-label="ADR Enterprises Home"
         >
-          <span className="hamburger-line"></span>
-          <span className="hamburger-line"></span>
-          <span className="hamburger-line"></span>
-        </button>
+          <Logo />
+        </a>
+
+        {/* Right: Dark Navy Rounded Navigation Pill */}
+        <nav className="navbar" aria-label="Main Navigation">
+          {/* Desktop Navigation Links */}
+          <ul className="nav-links">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id} className="nav-item">
+                <a
+                  href={item.href}
+                  className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  aria-current={activeSection === item.id ? 'page' : undefined}
+                >
+                  {item.label}
+                  {activeSection === item.id && (
+                    <span className="active-indicator" aria-hidden="true"></span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {/* Right CTA: Slide for Quote */}
+          <div className="nav-actions">
+            <SlideCommit
+              label="Slide for Quote"
+              doneLabel="Opening..."
+              onConfirm={() => {
+                return new Promise((resolve) => {
+                  const el = document.getElementById('contact')
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  setTimeout(resolve, 600)
+                })
+              }}
+              trackColor="rgba(3, 29, 66, 0.95)"
+              handleColor="#FF6500"
+              successColor="#16A34A"
+              width={185}
+              height={42}
+              radius={21}
+              speed={55}
+              className="nav-slide-btn"
+            />
+          </div>
+
+          {/* Mobile Menu Hamburger Toggle */}
+          <button
+            type="button"
+            className={`nav-hamburger ${isMobileMenuOpen ? 'open' : ''}`}
+            onClick={toggleMobileMenu}
+            aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+          >
+            <span className="hamburger-line"></span>
+            <span className="hamburger-line"></span>
+            <span className="hamburger-line"></span>
+          </button>
+        </nav>
 
         {/* Mobile Dropdown Drawer */}
-        <div className={`mobile-drawer ${isMobileMenuOpen ? 'open' : ''}`}>
+        <div
+          id="mobile-nav-drawer"
+          className={`mobile-drawer ${isMobileMenuOpen ? 'open' : ''}`}
+          aria-hidden={!isMobileMenuOpen}
+        >
           <ul className="mobile-nav-links">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
@@ -176,7 +189,7 @@ export default function Navbar() {
             />
           </div>
         </div>
-      </nav>
+      </div>
     </header>
   )
 }
