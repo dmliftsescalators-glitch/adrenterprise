@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Logo from './Logo'
 import SlideCommit from './common/SlideCommit/SlideCommit'
 import './Navbar.css'
@@ -16,6 +16,29 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const headerRef = useRef(null)
+
+  useEffect(() => {
+    const headerEl = headerRef.current
+    if (!headerEl) return
+
+    const syncHeaderHeight = () => {
+      const h = Math.ceil(headerEl.getBoundingClientRect().height)
+      if (h > 0) {
+        document.documentElement.style.setProperty('--header-height', `${h}px`)
+      }
+    }
+
+    syncHeaderHeight()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncHeaderHeight) : null
+    if (ro) ro.observe(headerEl)
+    window.addEventListener('resize', syncHeaderHeight)
+
+    return () => {
+      if (ro) ro.disconnect()
+      window.removeEventListener('resize', syncHeaderHeight)
+    }
+  }, [])
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
@@ -45,7 +68,10 @@ export default function Navbar() {
   useEffect(() => {
     const sectionIds = ['home', 'about', 'services', 'products', 'partnerships', 'clients', 'contact']
     const handleScroll = () => {
-      const scrollY = window.scrollY + 120
+      const headerHeight = headerRef.current
+        ? Math.ceil(headerRef.current.getBoundingClientRect().height)
+        : 140
+      const scrollY = window.scrollY + headerHeight + 32
       let current = 'home'
 
       for (let i = 0; i < sectionIds.length; i++) {
@@ -71,7 +97,7 @@ export default function Navbar() {
   const isOverDarkSection = activeSection === 'home' || activeSection === 'about'
 
   return (
-    <header className={`navbar-header ${isOverDarkSection ? 'over-dark' : 'over-light'}`}>
+    <header ref={headerRef} className={`navbar-header ${isOverDarkSection ? 'over-dark' : 'over-light'}`}>
       <div className="navbar-inner">
         {/* Left: Standalone ADR Enterprises Logo (Outside Navigation Pill) */}
         <a

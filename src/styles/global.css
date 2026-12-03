@@ -14,6 +14,27 @@
   /* Typography */
   --font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-family-heading: 'Playfair Display', Georgia, serif;
+
+  /* Dynamic Header Height Fallback (updated at runtime by Navbar ResizeObserver) */
+  --header-height: 150px;
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --header-height: 132px;
+  }
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --header-height: 116px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 100px;
+  }
 }
 
 /* Universal Box Sizing */
@@ -34,7 +55,6 @@ section,
 .hero-section,
 .cinematic-about-section,
 .services-section,
-.products-section,
 .partnerships-section,
 .clients-section,
 .contact-section {
@@ -42,7 +62,6 @@ section,
 }
 
 @media (max-width: 768px) {
-  .products-section,
   .partnerships-section,
   .clients-section,
   .contact-section {
