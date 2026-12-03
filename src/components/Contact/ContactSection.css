@@ -27,16 +27,6 @@
   margin: 0 auto clamp(10px, 1.6vh, 20px) auto;
 }
 
-.contact-eyebrow {
-  display: inline-block;
-  color: #FF6500;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 2.2px;
-  text-transform: uppercase;
-  margin-bottom: 0.35rem;
-}
-
 .contact-title {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: clamp(1.75rem, 2.8vw, 2.55rem);

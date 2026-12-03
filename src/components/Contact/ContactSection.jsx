@@ -147,7 +147,6 @@ export default function ContactSection({ id = 'contact' }) {
             SECTION HEADER
             ========================================================================= */}
         <div className="contact-header">
-          <span className="contact-eyebrow">GET IN TOUCH</span>
           <h2 className="contact-title">Let's Power Your Next Project.</h2>
           <p className="contact-subtitle">
             Partner with <strong className="brand-accent">ADR ENTERPRISES</strong> for reliable, efficient and future-ready electrical solutions.
