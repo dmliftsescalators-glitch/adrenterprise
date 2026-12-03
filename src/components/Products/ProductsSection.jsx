@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useRef, useEffect } from 'react'
 import {
   productCategories,
   lightingDivisions,
@@ -8,7 +8,9 @@ import {
 import ProductDetailsModal from './ProductDetailsModal'
 import {
   CategoryIcon,
-  IconChevronRight
+  IconChevronRight,
+  IconArrowRight,
+  IconCheck
 } from './ProductIcons'
 import indoasianLogo from '../../assets/brands/indoasian.png'
 import csLogo from '../../assets/brands/cs-electric.svg'
@@ -56,6 +58,32 @@ export default function ProductsSection() {
   const [selectedBrand, setSelectedBrand] = useState('all')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [detailProduct, setDetailProduct] = useState(null)
+  const mobileDropdownRef = useRef(null)
+  const mobileTriggerRef = useRef(null)
+  const mobileOptionRefs = useRef([])
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const handleOutsideClick = (e) => {
+      if (mobileDropdownRef.current && !mobileDropdownRef.current.contains(e.target)) {
+        setMobileMenuOpen(false)
+      }
+    }
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+        mobileTriggerRef.current?.focus()
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('touchstart', handleOutsideClick)
+    document.addEventListener('keydown', handleEscape)
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('touchstart', handleOutsideClick)
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [mobileMenuOpen])
 
   const activeCategory = useMemo(() => {
     return (
@@ -135,6 +163,36 @@ export default function ProductsSection() {
     if (catId === 'lighting') setActiveLightingTab('street-lights')
     if (catId === 'cables') setActiveCableTab('lt-armoured')
     if (catId === 'dg-sets') setActiveDgTab('all')
+  }
+
+  const handleMobileTriggerKeyDown = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+      if (!mobileMenuOpen) {
+        e.preventDefault()
+        setMobileMenuOpen(true)
+        const currentIndex = productCategories.findIndex((c) => c.id === activeCategoryId)
+        requestAnimationFrame(() => {
+          mobileOptionRefs.current[currentIndex >= 0 ? currentIndex : 0]?.focus()
+        })
+      }
+    }
+  }
+
+  const handleMobileOptionKeyDown = (e, index) => {
+    const lastIndex = productCategories.length - 1
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      mobileOptionRefs.current[index < lastIndex ? index + 1 : 0]?.focus()
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      mobileOptionRefs.current[index > 0 ? index - 1 : lastIndex]?.focus()
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      mobileOptionRefs.current[0]?.focus()
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      mobileOptionRefs.current[lastIndex]?.focus()
+    }
   }
 
   const handleEnquireProduct = (prod, selectedRating) => {
@@ -225,22 +283,31 @@ export default function ProductsSection() {
         </div>
 
         {/* Mobile Category Selector (Below 768px only) */}
-        <div className="mobile-cat-selector-wrap">
-          <span className="mobile-cat-label">PRODUCT CATEGORIES</span>
+        <div className="mobile-cat-selector-wrap" ref={mobileDropdownRef}>
+          <span id="mobile-category-label" className="mobile-cat-label">PRODUCT CATEGORY</span>
           <button
+            ref={mobileTriggerRef}
             type="button"
             className={`mobile-cat-trigger ${mobileMenuOpen ? 'open' : ''}`}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
+            onKeyDown={handleMobileTriggerKeyDown}
             aria-expanded={mobileMenuOpen}
+            aria-haspopup="listbox"
+            aria-labelledby="mobile-category-label mobile-category-selected-value"
             aria-controls="mobile-category-drawer"
           >
             <span className="mobile-cat-trigger-left">
-              <CategoryIcon
-                iconName={activeCategory.icon}
-                className="mobile-cat-trigger-icon"
-                color="#FF6500"
-              />
-              <span className="mobile-cat-trigger-name">{activeCategory.name}</span>
+              <span className="mobile-cat-trigger-icon-wrap">
+                <CategoryIcon
+                  iconName={activeCategory.icon}
+                  className="mobile-cat-trigger-icon"
+                  color="#FF6500"
+                />
+              </span>
+              <span className="mobile-cat-trigger-divider" aria-hidden="true"></span>
+              <span id="mobile-category-selected-value" className="mobile-cat-trigger-name">
+                {activeCategory.name}
+              </span>
             </span>
             <IconChevronRight
               className={`mobile-cat-trigger-chevron ${mobileMenuOpen ? 'rotated' : ''}`}
@@ -248,34 +315,43 @@ export default function ProductsSection() {
           </button>
 
           {mobileMenuOpen && (
-            <nav
+            <div
               id="mobile-category-drawer"
               className="mobile-cat-drawer"
-              aria-label="Mobile Product Categories"
+              role="listbox"
+              aria-labelledby="mobile-category-label"
             >
-              {productCategories.map((cat) => {
+              {productCategories.map((cat, idx) => {
                 const isActive = activeCategoryId === cat.id
                 return (
                   <button
                     key={cat.id}
+                    ref={(el) => {
+                      mobileOptionRefs.current[idx] = el
+                    }}
                     type="button"
-                    className={`sidebar-cat-btn ${isActive ? 'active' : ''}`}
-                    onClick={() => handleSelectCategory(cat.id)}
-                    aria-pressed={isActive}
+                    role="option"
+                    aria-selected={isActive}
+                    className={`mobile-cat-option ${isActive ? 'active' : ''}`}
+                    onClick={() => {
+                      handleSelectCategory(cat.id)
+                      mobileTriggerRef.current?.focus()
+                    }}
+                    onKeyDown={(e) => handleMobileOptionKeyDown(e, idx)}
                   >
-                    <span className="sidebar-cat-icon-wrap">
+                    <span className="mobile-cat-option-icon-wrap">
                       <CategoryIcon
                         iconName={cat.icon}
-                        className="sidebar-cat-icon"
+                        className="mobile-cat-option-icon"
                         color={isActive ? '#FF984F' : '#FF6500'}
                       />
                     </span>
-                    <span className="sidebar-cat-label">{cat.name}</span>
-                    <IconChevronRight className="sidebar-cat-chevron" />
+                    <span className="mobile-cat-option-label">{cat.name}</span>
+                    {isActive && <IconCheck className="mobile-cat-option-check" />}
                   </button>
                 )
               })}
-            </nav>
+            </div>
           )}
         </div>
 
@@ -575,7 +651,8 @@ export default function ProductsSection() {
                         aria-label={`View details for ${prod.name}`}
                       >
                         <span>View Details</span>
-                        <IconChevronRight className="btn-product-details-chevron" />
+                        <IconChevronRight className="btn-product-details-chevron btn-details-icon-desktop" />
+                        <IconArrowRight className="btn-product-details-arrow btn-details-icon-mobile" />
                       </button>
                     </div>
                   </div>
