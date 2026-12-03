@@ -5,6 +5,14 @@ import defenceImg from '../../assets/images/sectors/defence.webp'
 import realEstateImg from '../../assets/images/sectors/real-estate.webp'
 import industrialImg from '../../assets/images/sectors/industrial.webp'
 import publicInfraImg from '../../assets/images/sectors/public-infrastructure.webp'
+import {
+  CentralGovNeutralIcon,
+  StateGovNeutralIcon,
+  DefenceNeutralIcon,
+  ArmyNeutralIcon,
+  NavyNeutralIcon,
+  AirForceNeutralIcon
+} from './GovDefenceIcons'
 import './ClientsSectorsSection.css'
 
 const CLIENT_ORGANIZATIONS = [
@@ -22,6 +30,45 @@ const CLIENT_ORGANIZATIONS = [
     id: 'cpwd',
     name: 'CPWD',
     fullName: 'Central Public Works Department'
+  }
+]
+
+const GOVERNMENT_DEFENCE_ENTITIES = [
+  {
+    id: 'central-government',
+    name: 'Central Government',
+    subtitle: 'Central Government Projects',
+    Icon: CentralGovNeutralIcon
+  },
+  {
+    id: 'state-governments',
+    name: 'State Governments',
+    subtitle: 'State Infrastructure Projects',
+    Icon: StateGovNeutralIcon
+  },
+  {
+    id: 'defence-establishments',
+    name: 'Defence Establishments',
+    subtitle: 'Defence Infrastructure & Utilities',
+    Icon: DefenceNeutralIcon
+  },
+  {
+    id: 'indian-army',
+    name: 'Indian Army',
+    subtitle: 'Army Infrastructure Projects',
+    Icon: ArmyNeutralIcon
+  },
+  {
+    id: 'indian-navy',
+    name: 'Indian Navy',
+    subtitle: 'Naval Infrastructure & Installations',
+    Icon: NavyNeutralIcon
+  },
+  {
+    id: 'indian-air-force',
+    name: 'Indian Air Force',
+    subtitle: 'Air Force Infrastructure & Facilities',
+    Icon: AirForceNeutralIcon
   }
 ]
 
@@ -129,7 +176,7 @@ export default function ClientsSectorsSection() {
               <span className="client-orgs-underline" aria-hidden="true"></span>
             </div>
             <p className="client-orgs-disclaimer">
-              Illustrative placement &bull; Confirm actual client relationships before publishing
+              Illustrative placement &bull; Confirm client relationships, Godrej division &amp; logo permissions before publishing
             </p>
           </div>
 
@@ -142,6 +189,41 @@ export default function ClientsSectorsSection() {
                 )}
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Government & Defence Area (6 Entries with Neutral Sector Icons) */}
+        <div className="gov-defence-area">
+          <div className="gov-defence-header">
+            <div className="gov-defence-title-group">
+              <h3 className="gov-defence-heading">Government &amp; Defence</h3>
+              <span className="gov-defence-underline" aria-hidden="true"></span>
+            </div>
+            <p className="gov-defence-disclaimer">
+              Sector capability areas &bull; Neutral sector icons displayed (official emblems excluded without statutory authorization)
+            </p>
+          </div>
+
+          <div className="gov-defence-grid" role="list" aria-label="Government and Defence sectors">
+            {GOVERNMENT_DEFENCE_ENTITIES.map((entry, idx) => {
+              const IconComponent = entry.Icon
+              return (
+                <article
+                  key={entry.id}
+                  className="gov-defence-card"
+                  style={{ '--stagger-idx': idx }}
+                  role="listitem"
+                >
+                  <div className="gov-defence-icon-box" aria-hidden="true">
+                    <IconComponent className="gov-defence-icon" />
+                  </div>
+                  <div className="gov-defence-card-body">
+                    <h4 className="gov-defence-card-title">{entry.name}</h4>
+                    <p className="gov-defence-card-sub">{entry.subtitle}</p>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </div>
 
