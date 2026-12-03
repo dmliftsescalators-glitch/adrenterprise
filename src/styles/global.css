@@ -56,14 +56,12 @@ section,
 .cinematic-about-section,
 .services-section,
 .partnerships-section,
-.clients-section,
 .contact-section {
   scroll-margin-top: 0;
 }
 
 @media (max-width: 768px) {
   .partnerships-section,
-  .clients-section,
   .contact-section {
     scroll-margin-top: 108px;
   }
