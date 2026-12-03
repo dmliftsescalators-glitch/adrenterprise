@@ -6,7 +6,7 @@
 .contact-section {
   width: 100%;
   min-height: auto;
-  padding: clamp(104px, 11.2vh, 118px) clamp(16px, 2.5vw, 24px) clamp(28px, 3.5vh, 44px);
+  padding: calc(var(--header-height, 140px) + clamp(8px, 1.2vh, 14px)) clamp(16px, 2.5vw, 24px) clamp(28px, 3.5vh, 44px);
   background-color: #FFF7EF;
   color: #10243C;
   position: relative;
@@ -604,7 +604,7 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   .contact-section {
-    padding-top: 100px;
+    padding-top: calc(var(--header-height, 116px) + 12px);
   }
 
   .contact-main-grid {
