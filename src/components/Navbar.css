@@ -8,8 +8,8 @@
   top: 0;
   left: 0;
   width: 100%;
-  padding-top: 0.9rem;
-  padding-bottom: 0.7rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.5rem;
   z-index: 1000;
   pointer-events: none;
   transition: background 0.3s ease;
@@ -56,18 +56,19 @@
 }
 
 .logo-img {
-  height: clamp(64px, 5.4vw, 80px);
-  width: auto;
+  width: clamp(236px, 16.5vw, 272px);
+  height: auto;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 8px rgba(6, 43, 89, 0.14));
-  transition: transform 0.25s ease, filter 0.3s ease;
+  filter: none;
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .navbar-header.over-dark .logo-img {
-  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95))
-    drop-shadow(0 0 6px rgba(255, 255, 255, 0.65))
-    drop-shadow(0 3px 10px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(1px 0 0 rgba(255, 255, 255, 0.9))
+    drop-shadow(-1px 0 0 rgba(255, 255, 255, 0.9))
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9))
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.9));
 }
 
 .nav-brand-link:hover .logo-img {
@@ -212,34 +213,61 @@
    Responsive Breakpoints
    ========================================================================== */
 
+/* Standard Laptop (1200px - 1439px) */
+@media (max-width: 1439px) {
+  .navbar-inner {
+    width: min(100% - 36px, 1440px);
+    gap: 20px;
+  }
+
+  .logo-img {
+    width: clamp(200px, 15.6vw, 228px);
+    height: auto;
+  }
+
+  .navbar {
+    padding: 0.45rem 0.5rem 0.45rem 1.35rem;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    gap: clamp(0.7rem, 1.1vw, 1.2rem);
+  }
+
+  .nav-link {
+    font-size: 0.88rem;
+  }
+}
+
 /* Compact Laptop / Landscape Tablet (961px - 1180px) */
 @media (max-width: 1180px) {
   .navbar-inner {
     width: min(100% - 32px, 1440px);
-    gap: 16px;
+    gap: 14px;
   }
 
   .logo-img {
-    height: 60px;
+    width: 172px;
+    height: auto;
   }
 
   .navbar {
-    padding: 0.42rem 0.45rem 0.42rem 1.2rem;
-    gap: 0.75rem;
+    padding: 0.4rem 0.42rem 0.4rem 0.95rem;
+    gap: 0.55rem;
   }
 
   .nav-links {
-    gap: 0.65rem;
+    gap: 0.45rem;
   }
 
   .nav-link {
-    font-size: 0.82rem;
+    font-size: 0.77rem;
   }
 
   .nav-slide-btn {
-    transform: scale(0.88);
+    transform: scale(0.84);
     transform-origin: right center;
-    margin-left: -14px;
+    margin-left: 0;
   }
 }
 
@@ -251,7 +279,8 @@
   }
 
   .logo-img {
-    height: 60px;
+    width: 184px;
+    height: auto;
   }
 
   .nav-links,
@@ -329,7 +358,7 @@
 
 @media (max-width: 480px) {
   .navbar-header {
-    padding-top: 0.65rem;
+    padding-top: 0.5rem;
   }
 
   .navbar-inner {
@@ -337,7 +366,8 @@
   }
 
   .logo-img {
-    height: 56px;
+    width: clamp(144px, 39vw, 164px);
+    height: auto;
   }
 
   .navbar {
@@ -347,6 +377,7 @@
 
 @media (max-width: 359px) {
   .logo-img {
-    height: 50px;
+    width: 136px;
+    height: auto;
   }
 }

@@ -10,7 +10,7 @@
   flex-direction: column;
   justify-content: flex-start;
   background-color: #FFF7EF;
-  padding: clamp(106px, 10.8vh, 124px) clamp(16px, 2.5vw, 24px) clamp(32px, 4.2vh, 52px);
+  padding: clamp(146px, 16.5vh, 174px) clamp(16px, 2.5vw, 24px) clamp(32px, 4.2vh, 52px);
   overflow-x: clip;
   box-sizing: border-box;
 }

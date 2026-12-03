@@ -6,7 +6,7 @@
   position: relative;
   width: 100%;
   background-color: #FFF7EF;
-  padding: clamp(114px, 13vh, 132px) clamp(14px, 2vw, 24px) clamp(40px, 5vh, 60px);
+  padding: clamp(166px, 19.5vh, 190px) clamp(14px, 2vw, 24px) clamp(40px, 5vh, 60px);
   overflow-x: clip;
 }
 
@@ -75,8 +75,8 @@
 
 .products-sidebar {
   position: sticky;
-  top: 118px;
-  max-height: calc(100vh - 134px);
+  top: clamp(166px, 19.5vh, 190px);
+  max-height: calc(100vh - 204px);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: #FFFFFF;
