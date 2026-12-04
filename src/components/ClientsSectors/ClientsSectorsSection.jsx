@@ -9,9 +9,6 @@ import defenceEstImg from '../../assets/images/clients/defence-establishments.we
 import indianArmyImg from '../../assets/images/clients/indian-army.webp'
 import indianNavyImg from '../../assets/images/clients/indian-navy.webp'
 import indianAirForceImg from '../../assets/images/clients/indian-air-force.webp'
-import realEstateImg from '../../assets/images/sectors/real-estate.webp'
-import industrialImg from '../../assets/images/sectors/industrial.webp'
-import publicInfraImg from '../../assets/images/sectors/public-infrastructure.webp'
 import './ClientsSectorsSection.css'
 
 const CLIENT_FEATURES = [
@@ -73,30 +70,6 @@ const GOVERNMENT_DEFENCE_CARDS = [
     line2: 'Air Force',
     image: indianAirForceImg,
     alt: 'Representative supersonic multirole fighter aircraft ascending in clear sky'
-  }
-]
-
-const ADDITIONAL_SECTORS = [
-  {
-    id: 'real-estate',
-    title: 'Real Estate',
-    description: 'Civil construction and layout development for residential and commercial projects.',
-    image: realEstateImg,
-    alt: 'Modern building construction and landscaped real estate layout development'
-  },
-  {
-    id: 'industrial',
-    title: 'Industrial',
-    description: 'Civil, structural and electrical infrastructure for industrial facilities.',
-    image: industrialImg,
-    alt: 'Industrial manufacturing facility with electrical substation and steel sheds'
-  },
-  {
-    id: 'public-infrastructure',
-    title: 'Public Infrastructure',
-    description: 'Development of roads, utilities and essential infrastructure.',
-    image: publicInfraImg,
-    alt: 'Four-lane highway development with LED street lighting, culverts and transmission towers'
   }
 ]
 
@@ -232,38 +205,6 @@ export default function ClientsSectorsSection() {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Compact Continuation: Real Estate, Industrial & Public Infrastructure Sectors */}
-        <div className="additional-sectors-wrap" aria-label="Additional Sectors We Serve">
-          <div className="additional-sectors-header">
-            <span className="additional-sectors-line" aria-hidden="true"></span>
-            <h3 className="additional-sectors-heading">Core Infrastructure &amp; Industry Sectors</h3>
-            <span className="additional-sectors-line" aria-hidden="true"></span>
-          </div>
-          <div className="additional-sectors-grid">
-            {ADDITIONAL_SECTORS.map((sector, idx) => (
-              <article
-                key={sector.id}
-                className="additional-sector-card"
-                style={{ '--stagger-idx': idx }}
-              >
-                <div className="additional-sector-img-wrap">
-                  <img
-                    src={sector.image}
-                    alt={sector.alt}
-                    className="additional-sector-img"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="additional-sector-body">
-                  <h4 className="additional-sector-title">{sector.title}</h4>
-                  <span className="additional-sector-accent" aria-hidden="true"></span>
-                  <p className="additional-sector-desc">{sector.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>

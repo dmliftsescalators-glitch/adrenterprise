@@ -463,122 +463,6 @@
 }
 
 /* ==========================================================================
-   Compact Continuation: Real Estate, Industrial & Public Infrastructure
-   ========================================================================== */
-
-.additional-sectors-wrap {
-  margin-top: clamp(18px, 2.2vh, 26px);
-  padding-top: clamp(14px, 1.8vh, 20px);
-  border-top: 1px solid rgba(244, 123, 32, 0.22);
-}
-
-.additional-sectors-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: clamp(10px, 1.3vh, 14px);
-}
-
-.additional-sectors-line {
-  flex: 1 1 auto;
-  max-width: 180px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(244, 123, 32, 0.1), rgba(244, 123, 32, 0.55));
-}
-
-.additional-sectors-line:last-child {
-  background: linear-gradient(90deg, rgba(244, 123, 32, 0.55), rgba(244, 123, 32, 0.1));
-}
-
-.additional-sectors-heading {
-  color: var(--clients-navy);
-  font-family: var(--font-family-heading, 'Playfair Display', Georgia, serif);
-  font-size: clamp(0.98rem, 1.2vw, 1.16rem);
-  font-weight: 800;
-  margin: 0;
-  text-align: center;
-}
-
-.additional-sectors-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1.2vw, 16px);
-  align-items: stretch;
-}
-
-.additional-sector-card {
-  background: #FFFFFF;
-  border: 1px solid #DCE5F0;
-  border-radius: 11px;
-  padding: 9px;
-  display: grid;
-  grid-template-columns: 38% minmax(0, 1fr);
-  gap: 11px;
-  align-items: center;
-  box-shadow: 0 3px 12px rgba(8, 41, 77, 0.05);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-  min-width: 0;
-}
-
-.additional-sector-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(244, 123, 32, 0.45);
-  box-shadow: 0 8px 20px rgba(8, 41, 77, 0.09);
-}
-
-.additional-sector-img-wrap {
-  width: 100%;
-  height: clamp(78px, 10vh, 96px);
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: #08294D;
-}
-
-.additional-sector-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.35s ease;
-}
-
-.additional-sector-card:hover .additional-sector-img {
-  transform: scale(1.04);
-}
-
-.additional-sector-body {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-}
-
-.additional-sector-title {
-  color: var(--clients-navy);
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin: 0;
-}
-
-.additional-sector-accent {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background-color: var(--clients-orange);
-  border-radius: 2px;
-  margin: 4px 0 5px;
-}
-
-.additional-sector-desc {
-  color: var(--clients-text-muted);
-  font-size: 0.77rem;
-  line-height: 1.36;
-  margin: 0;
-}
-
-/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 
@@ -683,10 +567,6 @@
   .gov-defence-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-  }
-
-  .additional-sectors-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -822,11 +702,6 @@
   .gov-defence-card-title {
     font-size: 0.84rem;
   }
-
-  .additional-sectors-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
 }
 
 @media (max-width: 340px) {
@@ -842,9 +717,7 @@
   .client-feature-card,
   .gov-defence-card,
   .client-feature-img,
-  .gov-defence-img,
-  .additional-sector-card,
-  .additional-sector-img {
+  .gov-defence-img {
     opacity: 1;
     transform: none;
     transition: none;
@@ -853,9 +726,7 @@
   .clients-section.is-visible .client-feature-card:hover,
   .clients-section.is-visible .gov-defence-card:hover,
   .client-feature-card:hover .client-feature-img,
-  .gov-defence-card:hover .gov-defence-img,
-  .additional-sector-card:hover,
-  .additional-sector-card:hover .additional-sector-img {
+  .gov-defence-card:hover .gov-defence-img {
     transform: none;
   }
 }
