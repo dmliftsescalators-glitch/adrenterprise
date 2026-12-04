@@ -32,6 +32,28 @@ export default function ContactSection({ id = 'contact' }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const [showDirectFallback, setShowDirectFallback] = useState(false)
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `[ADR Website Enquiry] ${formData.productCategory || 'General Enquiry'} - ${formData.fullName.trim()}`
+    )
+    const body = encodeURIComponent(
+      [
+        `Name: ${formData.fullName.trim()}`,
+        formData.companyName.trim() ? `Company: ${formData.companyName.trim()}` : null,
+        `Email: ${formData.email.trim()}`,
+        `Phone: ${formData.phone.trim()}`,
+        `Category: ${formData.productCategory}`,
+        '',
+        'Requirement:',
+        formData.message.trim(),
+      ]
+        .filter(Boolean)
+        .join('\n')
+    )
+    return `mailto:project.adrenterprise@gmail.com?cc=salesadrenterprises@gmail.com&subject=${subject}&body=${body}`
+  }
 
   const validate = () => {
     const newErrors = {}
@@ -88,32 +110,98 @@ export default function ContactSection({ id = 'contact' }) {
     }
   }
 
-  const handleSlideConfirm = () => {
-    return new Promise((resolve, reject) => {
-      setSubmitError('')
+  const handleSlideConfirm = async () => {
+    if (isSubmitting) {
+      throw new Error('Submission already in progress')
+    }
 
-      // Anti-spam honeypot detection
-      if (formData.botField) {
-        console.warn('Bot submission blocked.')
-        reject(new Error('Bot submission blocked'))
-        return
+    setSubmitError('')
+    setShowDirectFallback(false)
+
+    // Anti-spam honeypot detection
+    if (formData.botField) {
+      throw new Error('Bot submission blocked')
+    }
+
+    const validationErrors = validate()
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors)
+      const firstField = Object.keys(validationErrors)[0]
+      const inputEl = document.getElementById(`contact-${firstField}`)
+      if (inputEl) inputEl.focus()
+      throw new Error('Please fill required fields')
+    }
+
+    const endpoint = (import.meta.env.VITE_ENQUIRY_ENDPOINT || '').trim()
+    const isSafeEndpoint =
+      endpoint.startsWith('https://') ||
+      endpoint.startsWith('/') ||
+      endpoint.startsWith('http://localhost') ||
+      endpoint.startsWith('http://127.0.0.1')
+
+    if (!endpoint || !isSafeEndpoint) {
+      setShowDirectFallback(true)
+      setSubmitError(
+        'Online form delivery is pending endpoint configuration. Please send your enquiry directly using the email or phone link below.'
+      )
+      throw new Error('Enquiry endpoint is not configured')
+    }
+
+    const payload = {
+      fullName: formData.fullName.trim().slice(0, 120),
+      companyName: formData.companyName.trim().slice(0, 150),
+      email: formData.email.trim().slice(0, 160),
+      phone: formData.phone.trim().slice(0, 32),
+      productCategory: formData.productCategory.trim().slice(0, 120),
+      message: formData.message.trim().slice(0, 3000),
+      source: 'ADR Enterprises Website',
+      submittedAt: new Date().toISOString()
+    }
+
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 12000)
+
+    setIsSubmitting(true)
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      })
+
+      let responseData = null
+      const contentType = response.headers.get('content-type') || ''
+      if (contentType.includes('application/json')) {
+        responseData = await response.json().catch(() => null)
       }
 
-      const validationErrors = validate()
-      if (Object.keys(validationErrors).length > 0) {
-        setErrors(validationErrors)
-        const firstField = Object.keys(validationErrors)[0]
-        const inputEl = document.getElementById(`contact-${firstField}`)
-        if (inputEl) inputEl.focus()
-        reject(new Error('Please fill required fields'))
-        return
+      if (
+        !response.ok ||
+        responseData?.ok === false ||
+        responseData?.success === false
+      ) {
+        throw new Error(
+          responseData?.message || `Server responded with status ${response.status}`
+        )
       }
 
-      setTimeout(() => {
-        setIsSubmitted(true)
-        resolve()
-      }, 700)
-    })
+      setIsSubmitted(true)
+    } catch (err) {
+      setShowDirectFallback(true)
+      setSubmitError(
+        err?.name === 'AbortError'
+          ? 'The request timed out. Please try again or reach us directly via email or phone below.'
+          : 'Unable to submit online right now. Please try again or reach us directly via email or phone below.'
+      )
+      throw err
+    } finally {
+      clearTimeout(timeoutId)
+      setIsSubmitting(false)
+    }
   }
 
   const handleSubmit = async (e) => {
@@ -138,6 +226,7 @@ export default function ContactSection({ id = 'contact' }) {
     setErrors({})
     setIsSubmitted(false)
     setSubmitError('')
+    setShowDirectFallback(false)
   }
 
   return (
@@ -205,7 +294,17 @@ export default function ContactSection({ id = 'contact' }) {
 
                 {submitError && (
                   <div className="form-alert-error" role="alert">
-                    {submitError}
+                    <p style={{ margin: 0 }}>{submitError}</p>
+                    {showDirectFallback && (
+                      <div style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', fontWeight: 600 }}>
+                        <a href={buildMailtoHref()} style={{ color: '#9B2C2C', textDecoration: 'underline' }}>
+                          Send via Email Client &rarr;
+                        </a>
+                        <a href="tel:+916361105490" style={{ color: '#9B2C2C', textDecoration: 'underline' }}>
+                          Call +91 6361105490
+                        </a>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -374,7 +473,7 @@ export default function ContactSection({ id = 'contact' }) {
                     <SlideCommit
                       label="Slide to Send Enquiry"
                       doneLabel="Enquiry Sent!"
-                      errorLabel="Check Form Fields"
+                      errorLabel={submitError ? 'Delivery Unavailable' : 'Check Form Fields'}
                       onConfirm={handleSlideConfirm}
                       trackColor="#062B59"
                       handleColor="#FF6500"

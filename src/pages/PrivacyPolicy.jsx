@@ -379,7 +379,7 @@ export default function PrivacyPolicy({ onBackToHome }) {
                 <div>
                   <strong>GSTIN & Licensures:</strong><br />
                   GSTIN: <code>33CHMPR3201H1ZI</code><br />
-                  Class 1 Licensed Electrical Contractor &bull; Lift License Holder &bull; Class 3 Civil Contractor
+                  Class 1 Licensed Electrical Contractor &bull; Lift License Holder &bull; Class 1 Civil Contractor
                 </div>
               </div>
 

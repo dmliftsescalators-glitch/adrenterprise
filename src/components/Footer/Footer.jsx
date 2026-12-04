@@ -179,6 +179,7 @@ export default function Footer({ onOpenPrivacy }) {
                 src="/images/adr-official-logo.png"
                 alt="ADR Enterprises Logo"
                 className="footer-logo-img"
+                loading="lazy"
               />
             </div>
 
