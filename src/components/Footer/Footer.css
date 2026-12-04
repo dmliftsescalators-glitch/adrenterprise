@@ -16,19 +16,19 @@
    -------------------------------------------------------------------------- */
 .footer-pre-cta {
   background-color: #FFF7EF;
-  padding: clamp(38px, 5vh, 56px) 1.5rem clamp(36px, 4.8vh, 52px) 1.5rem;
+  padding: clamp(28px, 3.8vh, 44px) clamp(16px, 2.5vw, 32px) clamp(28px, 3.8vh, 42px);
   box-sizing: border-box;
   position: relative;
   z-index: 5;
 }
 
 .pre-cta-container {
-  width: min(100% - 32px, 1360px);
+  width: min(100%, 1360px);
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(2rem, 4vw, 4.5rem);
+  gap: clamp(1.75rem, 3.5vw, 4rem);
 }
 
 /* Left Content Area */
@@ -68,10 +68,10 @@
 
 .pre-cta-subtitle {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
   color: #374F6B;
-  line-height: 1.55;
-  margin: 1.25rem 0 2rem 0;
+  line-height: 1.5;
+  margin: clamp(0.75rem, 1.5vh, 1.15rem) 0 clamp(1rem, 2vh, 1.5rem) 0;
   max-width: 500px;
 }
 
@@ -208,7 +208,7 @@
   z-index: 3;
   width: min(100% - 32px, 1360px);
   margin: 0 auto;
-  padding: clamp(40px, 5.2vh, 56px) 1rem clamp(24px, 3.2vh, 36px) 1rem;
+  padding: clamp(34px, 4.4vh, 48px) 1rem clamp(20px, 2.8vh, 30px) 1rem;
   display: grid;
   grid-template-columns: 1.15fr 1px 1.25fr 1px 1.15fr;
   align-items: center;
@@ -237,6 +237,10 @@
   width: auto;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(1px 0 0 rgba(255, 255, 255, 0.85))
+    drop-shadow(-1px 0 0 rgba(255, 255, 255, 0.85))
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85))
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.85));
 }
 
 .footer-brand-divider {

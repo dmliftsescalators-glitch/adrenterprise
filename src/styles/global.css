@@ -15,6 +15,14 @@
   --font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-family-heading: 'Playfair Display', Georgia, serif;
 
+  /* Standardized Layout & Layer System */
+  --container-max: 1360px;
+  --section-pad-y: clamp(28px, 3.8vh, 48px);
+  --section-pad-x: clamp(16px, 2.5vw, 32px);
+  --radius-card: 14px;
+  --z-header: 1000;
+  --z-modal: 1200;
+
   /* Dynamic Header Height Fallback (updated at runtime by Navbar ResizeObserver) */
   --header-height: 150px;
 }
@@ -50,21 +58,9 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Ensure each section fits the screen cleanly without previous section bleed */
-section,
-.hero-section,
-.cinematic-about-section,
-.services-section,
-.partnerships-section,
-.contact-section {
+/* Section scroll behavior managed individually per component via --header-height */
+section {
   scroll-margin-top: 0;
-}
-
-@media (max-width: 768px) {
-  .partnerships-section,
-  .contact-section {
-    scroll-margin-top: 108px;
-  }
 }
 
 /* Base Body Styles */

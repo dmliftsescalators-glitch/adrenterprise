@@ -431,7 +431,22 @@
 
 @media (max-width: 640px) {
   .privacy-header-bar {
-    padding: 0.75rem 1rem;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .privacy-header-container {
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .privacy-header-actions {
+    gap: 0.45rem;
+  }
+
+  .btn-privacy-back,
+  .btn-privacy-print {
+    padding: 0.44rem 0.85rem;
+    font-size: 0.78rem;
   }
 
   .privacy-hero-banner {
