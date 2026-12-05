@@ -15,6 +15,8 @@ export default function StreetlightScene({
         src={roadDarkFull}
         alt=""
         className="about-bg-layer about-bg-dark"
+        loading="lazy"
+        decoding="async"
       />
 
       {/* 2. Ambient Illuminated Layer: Crossfades in progressively as lights ignite */}
@@ -22,6 +24,8 @@ export default function StreetlightScene({
         src={roadLitFull}
         alt=""
         className={`about-bg-layer about-bg-lit ${isFullyLit ? 'is-lit' : ''}`}
+        loading="lazy"
+        decoding="async"
         style={{
           opacity: activeLamps.length === 0 ? 0 : Math.min(1, 0.2 + (activeLamps.length / 7) * 0.8)
         }}

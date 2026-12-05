@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact', href: '#contact' }
 ]
 
-export default function Navbar() {
+export default function Navbar({ onNavigate, isSubpage = false }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const headerRef = useRef(null)
@@ -52,6 +52,10 @@ export default function Navbar() {
     e.preventDefault()
     closeMobileMenu()
     setActiveSection(targetId)
+    if (isSubpage && typeof onNavigate === 'function') {
+      onNavigate(targetId === 'home' ? '/' : `/#${targetId}`)
+      return
+    }
     if (targetId === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       try { window.history.pushState(null, '', '#home') } catch (err) {}
@@ -148,6 +152,8 @@ export default function Navbar() {
                   const el = document.getElementById('contact')
                   if (el) {
                     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  } else if (isSubpage && typeof onNavigate === 'function') {
+                    onNavigate('/#contact')
                   }
                   setTimeout(resolve, 600)
                 })
@@ -216,6 +222,8 @@ export default function Navbar() {
                   const el = document.getElementById('contact')
                   if (el) {
                     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  } else if (isSubpage && typeof onNavigate === 'function') {
+                    onNavigate('/#contact')
                   }
                   setTimeout(resolve, 600)
                 })

@@ -32,6 +32,8 @@ function BrandCard({ brand, onSelect, isCloned = false }) {
           src={brand.logo}
           alt={`${brand.name} logo`}
           className="brand-card-logo"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 

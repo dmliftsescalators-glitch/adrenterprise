@@ -6,9 +6,19 @@ import civilConstructionImg from '../../assets/images/service-building-construct
 import layoutDevImg from '../../assets/images/service-layout-development.jpg'
 import './Footer.css'
 
-export default function Footer({ onOpenPrivacy }) {
+export default function Footer({ onOpenPrivacy, onNavigate }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const navigateToSection = (sectionId) => {
+    const el = document.getElementById(sectionId)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      try { window.history.pushState(null, '', `#${sectionId}`) } catch (err) {}
+    } else if (typeof onNavigate === 'function') {
+      onNavigate(sectionId === 'home' ? '/' : `/#${sectionId}`)
+    }
   }
 
   const handlePrivacyClick = (e) => {
@@ -211,8 +221,7 @@ export default function Footer({ onOpenPrivacy }) {
                 className="footer-nav-link"
                 onClick={(e) => {
                   e.preventDefault()
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
-                  try { window.history.pushState(null, '', '#home') } catch (err) {}
+                  navigateToSection('home')
                 }}
               >
                 Home
@@ -222,8 +231,7 @@ export default function Footer({ onOpenPrivacy }) {
                 className="footer-nav-link"
                 onClick={(e) => {
                   e.preventDefault()
-                  document.getElementById('about')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  try { window.history.pushState(null, '', '#about') } catch (err) {}
+                  navigateToSection('about')
                 }}
               >
                 About Us
@@ -233,8 +241,7 @@ export default function Footer({ onOpenPrivacy }) {
                 className="footer-nav-link"
                 onClick={(e) => {
                   e.preventDefault()
-                  document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  try { window.history.pushState(null, '', '#services') } catch (err) {}
+                  navigateToSection('services')
                 }}
               >
                 Our Services
@@ -247,8 +254,7 @@ export default function Footer({ onOpenPrivacy }) {
                 className="footer-nav-link"
                 onClick={(e) => {
                   e.preventDefault()
-                  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  try { window.history.pushState(null, '', '#products') } catch (err) {}
+                  navigateToSection('products')
                 }}
               >
                 Our Products

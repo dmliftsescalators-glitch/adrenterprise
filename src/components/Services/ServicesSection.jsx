@@ -75,8 +75,23 @@ export default function ServicesSection() {
           <p className="services-description">
             {activeDivision === 'civil'
               ? 'Class 1 licensed civil engineering, turnkey commercial & residential building construction, and plotted township layout infrastructure.'
-              : 'End-to-end electrical solutions for industrial, commercial and infrastructure projects.'}
+              : 'Class 1 licensed electrical contracting for industrial, commercial and infrastructure projects—covering transformers, HT panels, cable laying and street lighting.'}
           </p>
+          <a
+            href={activeDivision === 'civil' ? '/services/civil-construction/' : '/services/electrical-contracting/'}
+            style={{
+              display: 'inline-block',
+              marginTop: '0.6rem',
+              fontSize: '0.88rem',
+              fontWeight: 600,
+              color: '#FF6500',
+              textDecoration: 'none',
+            }}
+          >
+            {activeDivision === 'civil'
+              ? 'Explore Civil Construction Page →'
+              : 'Explore Electrical Contracting Page →'}
+          </a>
 
           {/* Division Switcher Pills */}
           <div className="services-division-pills" role="tablist" aria-label="Services Divisions">

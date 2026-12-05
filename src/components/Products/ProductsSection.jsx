@@ -5,6 +5,7 @@ import {
   cableDivisions,
   dgSetsCategories
 } from '../../data/productsData'
+import { SEO_PAGES } from '../../seo/pageRegistry'
 import ProductDetailsModal from './ProductDetailsModal'
 import {
   CategoryIcon,
@@ -390,6 +391,26 @@ export default function ProductsSection() {
               <div className="display-header-main">
                 <h3 className="display-category-title">{activeCategory.name}</h3>
                 <p className="display-category-desc">{activeCategory.description}</p>
+                {(() => {
+                  const catSeo = SEO_PAGES.find(
+                    (p) => p.kind === 'product-category' && p.categoryId === activeCategory.id
+                  )
+                  return catSeo ? (
+                    <a
+                      href={catSeo.path}
+                      style={{
+                        display: 'inline-block',
+                        marginTop: '0.45rem',
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        color: '#FF6500',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      View {activeCategory.name} Page →
+                    </a>
+                  ) : null
+                })()}
               </div>
               <div className="display-count-badge" aria-label={`Total items: ${totalCategoryCountText}`}>
                 {totalCategoryCountText}
@@ -590,6 +611,7 @@ export default function ProductsSection() {
                       alt={prod.fullName || prod.name}
                       className="product-card-img"
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
 

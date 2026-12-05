@@ -78,6 +78,7 @@ export default function ServiceCard({ service }) {
               alt={service.imageAlt}
               className="card-photo"
               loading="lazy"
+              decoding="async"
             />
             {/* Navy gradient overlay near the bottom */}
             <div className="card-front-gradient" aria-hidden="true"></div>
