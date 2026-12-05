@@ -1,6 +1,6 @@
 import { describe, it, before, after, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import app from '../index.js'
+import app from '../app.js'
 import { enquiryDeduplicator } from '../utils/deduplication.js'
 import { resetEnquiryRateLimits } from '../middleware/rateLimiter.js'
 import { buildEnquiryEmail } from '../templates/enquiryEmail.js'

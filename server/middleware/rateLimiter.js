@@ -17,6 +17,7 @@ const RATE_LIMIT_MESSAGE = {
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: () => readPositiveInt('API_RATE_LIMIT_MAX', 120),
+  skip: (req) => req.path === '/health',
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: {

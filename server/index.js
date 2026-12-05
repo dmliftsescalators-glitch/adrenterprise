@@ -1,95 +1,86 @@
-import fs from 'fs'
-import path from 'path'
-import { fileURLToPath } from 'url'
-import dotenv from 'dotenv'
-import express from 'express'
-import helmet from 'helmet'
-import enquiryRoutes from './routes/enquiry.routes.js'
-import { apiLimiter } from './middleware/rateLimiter.js'
-import { apiNotFoundHandler, errorHandler } from './middleware/errorHandler.js'
-import {
-  apiOriginGuard,
-  blockSensitivePaths,
-  resolveTrustProxy,
-} from './middleware/security.js'
+import app, { hasProductionDist } from './app.js'
 
-// Load local overrides first, then default .env, without overriding host-injected environment variables
-dotenv.config({ path: '.env.local', quiet: true })
-dotenv.config({ quiet: true })
+const bootStartMs = Date.now()
+let serverInstance = null
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const rootDir = path.resolve(__dirname, '..')
-const distDir = path.join(rootDir, 'dist')
-const indexHtmlPath = path.join(distDir, 'index.html')
-
-const app = express()
-const PORT = Number(process.env.PORT) || 5000
-
-// Controlled reverse-proxy resolution (e.g., TRUST_PROXY=1 for single Hostinger proxy; false locally)
-app.set('trust proxy', resolveTrustProxy())
-app.disable('x-powered-by')
-
-const enableHsts =
-  process.env.NODE_ENV === 'production' &&
-  String(process.env.ENABLE_HSTS || '').trim().toLowerCase() === 'true'
-
-// HTTP security headers compatible with Vite React, Motion animations, and Google Fonts
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: ["'self'"],
-        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
-        imgSrc: ["'self'", 'data:', 'blob:'],
-        connectSrc: ["'self'"],
-        objectSrc: ["'none'"],
-        baseUri: ["'self'"],
-        formAction: ["'self'"],
-        frameAncestors: ["'self'"],
-      },
-    },
-    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
-    frameguard: { action: 'sameorigin' },
-    hsts: enableHsts ? { maxAge: 15552000, includeSubDomains: true } : false,
-    crossOriginEmbedderPolicy: false,
+console.info(
+  JSON.stringify({
+    event: 'server_boot',
+    stage: 'application_init_started',
+    nodeVersion: process.version,
+    processUptimeMs: Math.round(process.uptime() * 1000),
+    timestampUtc: new Date(bootStartMs).toISOString(),
   })
 )
 
-// Explicit 32 KB JSON body limit for text & structured enquiry payloads
-app.use(express.json({ limit: '32kb' }))
+export function resolveListenPort() {
+  const parsed = Number.parseInt(String(process.env.PORT ?? '').trim(), 10)
+  if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 65535) {
+    return parsed
+  }
+  return process.env.NODE_ENV === 'production' ? 3000 : 5000
+}
 
-// Prevent direct HTTP probing of dotfiles (.env, .git), backend source, or scratch previews
-app.use(blockSensitivePaths)
+/**
+ * Starts the HTTP listener immediately when server/index.js is executed directly
+ * or loaded via a hosting runtime wrapper (e.g., Hostinger / Passenger).
+ * Never blocks on SMTP verification or external network calls.
+ */
+export function startServer(portOverride) {
+  if (serverInstance) {
+    return serverInstance
+  }
 
-// API origin guard, rate limiting, and routes
-app.use('/api', apiOriginGuard, apiLimiter, enquiryRoutes)
-app.use('/api', apiNotFoundHandler)
+  const port =
+    Number.isInteger(portOverride) && portOverride >= 0 && portOverride <= 65535
+      ? portOverride
+      : resolveListenPort()
 
-// Production static assets & SPA fallback (never intercepts /api or blocked sensitive paths)
-if (fs.existsSync(indexHtmlPath)) {
-  app.use(express.static(distDir, { dotfiles: 'deny' }))
-  app.get(/^(?!\/api(?:\/|$)).*/, (req, res) => {
-    res.sendFile(indexHtmlPath)
+  const frontendDistAvailable = hasProductionDist()
+
+  console.info(
+    JSON.stringify({
+      event: 'server_boot',
+      stage: 'express_app_initialized',
+      nodeEnv: process.env.NODE_ENV || 'development',
+      configuredPort: port,
+      frontendDistAvailable,
+    })
+  )
+
+  serverInstance = app.listen(port, () => {
+    const addr = serverInstance.address()
+    const boundPort = typeof addr === 'object' && addr ? addr.port : port
+    const startupDurationMs = Math.round(process.uptime() * 1000)
+
+    console.info(
+      JSON.stringify({
+        event: 'server_listening',
+        stage: 'http_listener_started',
+        port: boundPort,
+        address: typeof addr === 'object' && addr ? addr.address : 'default',
+        startupDurationMs,
+        listenBindMs: Date.now() - bootStartMs,
+        frontendDistAvailable,
+      })
+    )
   })
-}
 
-// Centralized error handler
-app.use(errorHandler)
-
-export function startServer(port = PORT) {
-  return app.listen(port, () => {
-    console.log(`ADR Enterprises server listening on port ${port}`)
+  serverInstance.on('error', (err) => {
+    console.error(
+      JSON.stringify({
+        event: 'server_listen_error',
+        code: err?.code || 'UNKNOWN',
+        message: err?.message || 'HTTP server error',
+      })
+    )
   })
+
+  return serverInstance
 }
 
-const isDirectExecution =
-  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)
+// Unconditional startup: ensures Hostinger/Passenger loaders never hang on direct-execution checks
+const server = startServer()
 
-if (isDirectExecution) {
-  startServer()
-}
-
+export { app, server }
 export default app
