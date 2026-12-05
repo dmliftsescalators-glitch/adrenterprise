@@ -1,3 +1,4 @@
+import './config/env.js'
 import app, { hasProductionDist } from './app.js'
 
 const bootStartMs = Date.now()

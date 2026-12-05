@@ -1,7 +1,6 @@
+import './config/env.js'
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
-import dotenv from 'dotenv'
 import express from 'express'
 import helmet from 'helmet'
 import enquiryRoutes from './routes/enquiry.routes.js'
@@ -13,22 +12,25 @@ import {
   resolveTrustProxy,
 } from './middleware/security.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-export const rootDir = path.resolve(__dirname, '..')
-export const distDir = path.join(rootDir, 'dist')
-export const indexHtmlPath = path.join(distDir, 'index.html')
+import { projectRootDir } from './config/env.js'
 
-// Resolve private .env files relative to project root regardless of host working directory,
-// without overriding platform-injected environment variables (Hostinger Env Panel).
-const localEnvPath = path.join(rootDir, '.env.local')
-const defaultEnvPath = path.join(rootDir, '.env')
-if (fs.existsSync(localEnvPath)) {
-  dotenv.config({ path: localEnvPath, quiet: true })
+export const rootDir = projectRootDir
+
+function resolveDistDir() {
+  const candidates = [
+    path.join(rootDir, 'dist'),
+    path.join(process.cwd(), 'dist'),
+  ]
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) {
+      return dir
+    }
+  }
+  return candidates[0]
 }
-if (fs.existsSync(defaultEnvPath)) {
-  dotenv.config({ path: defaultEnvPath, quiet: true })
-}
+
+export const distDir = resolveDistDir()
+export const indexHtmlPath = path.join(distDir, 'index.html')
 
 export function hasProductionDist() {
   return fs.existsSync(indexHtmlPath)

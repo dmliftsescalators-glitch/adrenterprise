@@ -19,20 +19,28 @@ export class InMemoryDeduplicator {
   }
 
   computePayloadHash(enquiry) {
-    const material = [
-      enquiry.enquiryType,
-      enquiry.emailNormalized,
-      enquiry.phoneNormalized,
-      enquiry.productCategory || '',
-      enquiry.productName || '',
-      enquiry.productBrand || '',
-      enquiry.productModel || '',
-      enquiry.capacityRating || '',
-      enquiry.quantity || '',
-      enquiry.selectedService || '',
-      enquiry.location || '',
-      enquiry.message.toLowerCase(),
-    ].join('|')
+    const material = JSON.stringify([
+      enquiry.enquiryType || '',
+      (enquiry.fullName || '').trim().toLowerCase(),
+      (enquiry.companyName || '').trim().toLowerCase(),
+      (enquiry.emailNormalized || enquiry.email || '').trim().toLowerCase(),
+      enquiry.phoneNormalized || enquiry.phone || '',
+      enquiry.alternatePhone || '',
+      (enquiry.location || '').trim().toLowerCase(),
+      (enquiry.projectAddress || '').trim().toLowerCase(),
+      (enquiry.selectedService || '').trim().toLowerCase(),
+      (enquiry.productCategory || '').trim().toLowerCase(),
+      (enquiry.selectedSegment || '').trim().toLowerCase(),
+      (enquiry.productName || '').trim().toLowerCase(),
+      (enquiry.manufacturer || '').trim().toLowerCase(),
+      (enquiry.productBrand || '').trim().toLowerCase(),
+      (enquiry.productModel || '').trim().toLowerCase(),
+      (enquiry.technicalSpecifications || '').trim().toLowerCase(),
+      (enquiry.capacityRating || '').trim().toLowerCase(),
+      (enquiry.quantity || '').trim().toLowerCase(),
+      (enquiry.projectRequirements || '').trim().toLowerCase(),
+      (enquiry.message || '').trim().toLowerCase(),
+    ])
 
     return crypto.createHash('sha256').update(material).digest('hex')
   }

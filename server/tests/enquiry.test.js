@@ -5,6 +5,7 @@ import { enquiryDeduplicator } from '../utils/deduplication.js'
 import { resetEnquiryRateLimits } from '../middleware/rateLimiter.js'
 import { buildEnquiryEmail } from '../templates/enquiryEmail.js'
 import { resetMailTransporterCache } from '../services/email.service.js'
+import { normalizeSmtpPassword } from '../config/mail.config.js'
 
 let server
 let baseUrl
@@ -677,5 +678,52 @@ describe('ADR Enterprises Phase 2 — Centralized Enquiries API (/api/enquiries)
     assert.ok(rateRes, 'Expected HTTP 429 Too Many Requests when exceeding 5 enquiries / 15m')
     assert.equal(rateRes.json.success, false)
     assert.ok(rateRes.headers.get('retry-after'), 'Expected Retry-After header on 429 response')
+  })
+
+  it('Normalizes 16-char Gmail App Password whitespace without altering non-Gmail passwords', () => {
+    assert.equal(
+      normalizeSmtpPassword(' abcd efgh ijkl mnop ', 'smtp.gmail.com'),
+      'abcdefghijklmnop'
+    )
+    assert.equal(
+      normalizeSmtpPassword('  keep internal spaces  ', 'smtp.hostinger.com'),
+      'keep internal spaces'
+    )
+    assert.equal(
+      normalizeSmtpPassword('abcd efgh ijkl mnop', 'mail.custom-smtp.example'),
+      'abcd efgh ijkl mnop'
+    )
+  })
+
+  it('Distinguishes enquiries differing by companyName, projectAddress, or technicalSpecifications', async () => {
+    const base = {
+      enquiryType: 'product_enquiry',
+      enquirySource: 'product_catalogue_modal',
+      fullName: 'Vikram Patel',
+      companyName: 'Alpha Power Infra',
+      email: 'vikram@example.com',
+      phone: '9845000011',
+      productCategory: 'Electrical Panels',
+      productName: 'HT & LT Electrical Panels',
+      technicalSpecifications: '11kV VCB 630A',
+      message: 'Please send quotation and delivery lead time.',
+    }
+    const res1 = await postEnquiry(base)
+    const res2 = await postEnquiry({
+      ...base,
+      technicalSpecifications: '33kV VCB 1250A',
+    })
+    const res3 = await postEnquiry({
+      ...base,
+      companyName: 'Beta Builders Pvt Ltd',
+      projectAddress: 'Whitefield, Bengaluru',
+    })
+    assert.equal(res1.status, 200)
+    assert.equal(res2.status, 200)
+    assert.equal(res3.status, 200)
+    assert.notEqual(res1.json.reference, res2.json.reference)
+    assert.notEqual(res1.json.reference, res3.json.reference)
+    assert.equal(res2.json.deduplicated, undefined)
+    assert.equal(res3.json.deduplicated, undefined)
   })
 })

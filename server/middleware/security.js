@@ -44,7 +44,13 @@ export function apiOriginGuard(req, res, next) {
   }
 
   const requestHost = (req.get('Host') || '').toLowerCase()
-  const isSameHost = requestHost && parsedOrigin.host.toLowerCase() === requestHost
+  const forwardedHost = req.app.get('trust proxy')
+    ? String(req.get('X-Forwarded-Host') || '').split(',')[0].trim().toLowerCase()
+    : ''
+  const originHost = parsedOrigin.host.toLowerCase()
+  const isSameHost =
+    (requestHost && originHost === requestHost) ||
+    (forwardedHost && originHost === forwardedHost)
 
   const allowedList = (process.env.ALLOWED_ORIGINS || '')
     .split(',')

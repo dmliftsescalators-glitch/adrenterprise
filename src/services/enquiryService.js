@@ -1,5 +1,6 @@
 const DEFAULT_ENQUIRY_ENDPOINT = '/api/enquiries'
-const DEFAULT_TIMEOUT_MS = 15000
+// Exceeds worst-case backend SMTP stage budget (~18s) so valid mail sends are not prematurely aborted client-side
+const DEFAULT_TIMEOUT_MS = 25000
 
 const STRICT_EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/
 const VALID_NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}\s.'-]{1,119}$/u

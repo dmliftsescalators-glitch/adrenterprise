@@ -1,13 +1,10 @@
-import dotenv from 'dotenv'
+import '../config/env.js'
 import { getMailConfig, getMissingMailVars } from '../config/mail.config.js'
 import {
   classifySmtpError,
   resetMailTransporterCache,
   verifyMailConnection,
 } from '../services/email.service.js'
-
-dotenv.config({ path: '.env.local', quiet: true })
-dotenv.config({ quiet: true })
 
 async function main() {
   const missing = getMissingMailVars()

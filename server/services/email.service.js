@@ -62,15 +62,17 @@ export function getMailTransporter() {
   }
 
   const config = getMailConfig()
+  // Stage timeouts sum cleanly under 18s (5s connect + 5s greeting + 8s socket)
+  // so backend SMTP finishes well inside the frontend 25s request window.
   cachedTransporter = nodemailer.createTransport({
     host: config.host,
     port: config.port,
     secure: config.secure,
     requireTLS: config.requireTLS,
     auth: config.auth,
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 8000,
     tls: {
       rejectUnauthorized: true,
       minVersion: 'TLSv1.2',
