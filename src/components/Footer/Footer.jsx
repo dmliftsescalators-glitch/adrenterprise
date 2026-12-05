@@ -1,5 +1,7 @@
 import React from 'react'
 import SlideCommit from '../common/SlideCommit/SlideCommit'
+import streetLightingImg from '../../assets/images/service-street-lighting.jpg'
+import cableLayingImg from '../../assets/images/service-cable-laying.jpg'
 import civilConstructionImg from '../../assets/images/service-building-construction.jpg'
 import layoutDevImg from '../../assets/images/service-layout-development.jpg'
 import './Footer.css'
@@ -54,6 +56,14 @@ export default function Footer({ onOpenPrivacy }) {
                 doneLabel="Connecting..."
                 onConfirm={() => {
                   return new Promise((resolve) => {
+                    window.dispatchEvent(
+                      new CustomEvent('adr-prepare-enquiry', {
+                        detail: {
+                          enquiryType: 'general_enquiry',
+                          enquirySource: 'footer_slide_cta',
+                        },
+                      })
+                    )
                     const el = document.getElementById('contact')
                     if (el) {
                       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -77,21 +87,21 @@ export default function Footer({ onOpenPrivacy }) {
           <div className="pre-cta-gallery">
             <div className="pre-cta-card">
               <img
-                src="/images/footer/footer-street-light.jpg"
+                src={streetLightingImg}
                 alt="Modern Street Lighting along roadway"
                 loading="lazy"
               />
             </div>
             <div className="pre-cta-card">
               <img
-                src="/images/footer/footer-ht-panels.jpg"
+                src="/images/products/panels/ht-lt-panel.jpg"
                 alt="HT LT Electrical Panels and Switchgear"
                 loading="lazy"
               />
             </div>
             <div className="pre-cta-card">
               <img
-                src="/images/footer/footer-cables.jpg"
+                src={cableLayingImg}
                 alt="Heavy Duty Electrical Cable Reels and Coils"
                 loading="lazy"
               />

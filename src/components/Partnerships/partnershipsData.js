@@ -5,7 +5,7 @@ import paragonLogo from '../../assets/brands/paragon.svg'
 import grandlayLogo from '../../assets/brands/grandlay.svg'
 import greavesLogo from '../../assets/brands/greaves.svg'
 import subhamLogo from '../../assets/brands/subham.svg'
-import ramcoLogo from '../../assets/brands/ramco.png'
+import ramcoLogo from '../../assets/brands/ramco.webp'
 import priyaLogo from '../../assets/brands/priyacement.svg'
 
 /**

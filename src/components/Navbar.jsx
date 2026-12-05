@@ -137,6 +137,14 @@ export default function Navbar() {
               doneLabel="Opening..."
               onConfirm={() => {
                 return new Promise((resolve) => {
+                  window.dispatchEvent(
+                    new CustomEvent('adr-prepare-enquiry', {
+                      detail: {
+                        enquiryType: 'quotation_request',
+                        enquirySource: 'navbar_slide_for_quote',
+                      },
+                    })
+                  )
                   const el = document.getElementById('contact')
                   if (el) {
                     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -197,6 +205,14 @@ export default function Navbar() {
               onConfirm={() => {
                 return new Promise((resolve) => {
                   closeMobileMenu()
+                  window.dispatchEvent(
+                    new CustomEvent('adr-prepare-enquiry', {
+                      detail: {
+                        enquiryType: 'quotation_request',
+                        enquirySource: 'navbar_slide_for_quote',
+                      },
+                    })
+                  )
                   const el = document.getElementById('contact')
                   if (el) {
                     el.scrollIntoView({ behavior: 'smooth', block: 'start' })

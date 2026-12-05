@@ -90,51 +90,6 @@
   max-width: 640px;
 }
 
-/* Header Outlined CTA */
-.partnerships-header-cta {
-  flex-shrink: 0;
-  padding-bottom: 6px;
-}
-
-.partnerships-explore-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 28px;
-  background: transparent;
-  color: #FF6500;
-  border: 2px solid #FF6500;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 10px rgba(255, 101, 0, 0.08);
-}
-
-.partnerships-explore-btn:hover {
-  background-color: #FF6500;
-  color: #FFFFFF;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(255, 101, 0, 0.25);
-}
-
-.partnerships-explore-btn:focus-visible {
-  outline: 3px solid #062B59;
-  outline-offset: 3px;
-}
-
-.partnerships-explore-btn .btn-arrow {
-  font-size: 18px;
-  transition: transform 0.25s ease;
-  line-height: 1;
-}
-
-.partnerships-explore-btn:hover .btn-arrow {
-  transform: translateX(4px);
-}
-
 /* --------------------------------------------------------------------------
    Brand Carousels Layout
    -------------------------------------------------------------------------- */
@@ -328,167 +283,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* --------------------------------------------------------------------------
-   Center Decorative Divider (Pill + Lines)
-   -------------------------------------------------------------------------- */
-.partnerships-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  width: 100%;
-  margin: 8px 0;
-}
-
-.partnerships-divider .divider-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right,
-      rgba(255, 101, 0, 0.05),
-      rgba(255, 101, 0, 0.4) 50%,
-      rgba(255, 101, 0, 0.05));
-}
-
-.partnerships-divider .divider-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: #FFFFFF;
-  border: 1.5px solid #FF6500;
-  border-radius: 999px;
-  padding: 6px 20px;
-  box-shadow: 0 2px 10px rgba(255, 101, 0, 0.12);
-  flex-shrink: 0;
-}
-
-.partnerships-divider .pill-dot {
-  width: 6px;
-  height: 6px;
-  background-color: #FF6500;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.partnerships-divider .pill-text {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
-  color: #062B59;
-  text-transform: uppercase;
-}
-
-/* --------------------------------------------------------------------------
-   Bottom Promotional Banner
-   -------------------------------------------------------------------------- */
-.partnerships-bottom-banner {
-  background: linear-gradient(135deg, #031D42 0%, #062B59 100%);
-  border-radius: 16px;
-  padding: clamp(22px, 3vh, 32px) clamp(24px, 3vw, 40px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(3, 29, 66, 0.22);
-  border: 1px solid rgba(255, 101, 0, 0.25);
-  margin-top: 6px;
-}
-
-.banner-circuit-svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.8;
-}
-
-.banner-content {
-  position: relative;
-  z-index: 2;
-  max-width: 760px;
-}
-
-.banner-badge-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: #FF6500;
-  background: rgba(255, 101, 0, 0.12);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-  border: 1px solid rgba(255, 101, 0, 0.25);
-}
-
-.banner-headline {
-  font-size: 27px;
-  font-weight: 800;
-  color: #FFFFFF;
-  margin: 0 0 8px 0;
-  line-height: 1.3;
-}
-
-.banner-headline .highlight-orange {
-  color: #FF6500;
-}
-
-.banner-subheadline {
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: #D7E1ED;
-  margin: 0;
-  opacity: 0.9;
-}
-
-.banner-action-area {
-  position: relative;
-  z-index: 2;
-  flex-shrink: 0;
-}
-
-.banner-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 30px;
-  background-color: #FF6500;
-  color: #FFFFFF;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 16px rgba(255, 101, 0, 0.35);
-  white-space: nowrap;
-}
-
-.banner-action-btn:hover {
-  background-color: #E65A00;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 101, 0, 0.45);
-}
-
-.banner-action-btn:focus-visible {
-  outline: 3px solid #FFFFFF;
-  outline-offset: 3px;
-}
-
-.banner-action-btn .btn-arrow {
-  font-size: 18px;
-  transition: transform 0.25s ease;
-}
-
-.banner-action-btn:hover .btn-arrow {
-  transform: translateX(4px);
 }
 
 /* --------------------------------------------------------------------------
@@ -802,16 +596,6 @@
   .brand-card-info {
     padding-top: 7px;
   }
-
-  .partnerships-bottom-banner {
-    padding: 18px 26px;
-    margin-top: 2px;
-  }
-
-  .banner-headline {
-    font-size: 1.25rem;
-    margin-bottom: 4px;
-  }
 }
 
 /* Tablet (max-width: 1024px) */
@@ -852,14 +636,6 @@
   .carousel-track {
     gap: 22px;
   }
-
-  .partnerships-bottom-banner {
-    padding: 32px 34px;
-  }
-
-  .banner-headline {
-    font-size: 24px;
-  }
 }
 
 /* Mobile & Small Tablets (max-width: 768px) */
@@ -882,15 +658,6 @@
 
   .partnerships-description {
     font-size: 14.5px;
-  }
-
-  .partnerships-header-cta {
-    width: 100%;
-  }
-
-  .partnerships-explore-btn {
-    width: 100%;
-    justify-content: center;
   }
 
   .brand-card {
@@ -927,26 +694,6 @@
     gap: 16px;
   }
 
-  .partnerships-bottom-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 28px 22px;
-    gap: 22px;
-  }
-
-  .banner-headline {
-    font-size: 21px;
-  }
-
-  .banner-action-area {
-    width: 100%;
-  }
-
-  .banner-action-btn {
-    width: 100%;
-    justify-content: center;
-  }
-
   .brand-modal-card {
     padding: 24px 18px;
   }
@@ -978,14 +725,5 @@
   .brand-card-logo {
     max-width: 152px;
     max-height: 42px;
-  }
-
-  .partnerships-divider .pill-text {
-    font-size: 9.5px;
-    letter-spacing: 1px;
-  }
-
-  .partnerships-divider .divider-pill {
-    padding: 5px 14px;
   }
 }

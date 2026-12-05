@@ -40,6 +40,14 @@ export default function ServicesSection() {
     }
   }, [])
 
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent('adr-service-context', {
+        detail: { division: activeDivision },
+      })
+    )
+  }, [activeDivision])
+
   const currentServices = activeDivision === 'civil' ? civilServicesData : servicesData
 
   return (

@@ -75,29 +75,6 @@
   max-width: 500px;
 }
 
-.pre-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 2.2rem;
-  background-color: #FF6500;
-  color: #FFFFFF;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  border-radius: 9999px;
-  text-decoration: none;
-  box-shadow: 0 6px 18px rgba(255, 101, 0, 0.32);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
-}
-
-.pre-cta-btn:hover {
-  background-color: #e05800;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 101, 0, 0.45);
-}
-
 /* Pre-Footer Slide to Commit */
 .pre-cta-slide-wrap {
   display: inline-flex;

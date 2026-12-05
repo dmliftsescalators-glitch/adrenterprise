@@ -1,5 +1,12 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import SlideCommit from '../common/SlideCommit/SlideCommit'
+import contactHeroImg from '../../assets/images/service-street-lighting.jpg'
+import {
+  generateIdempotencyKey,
+  resolveEnquiryType,
+  submitEnquiry,
+  validateEnquiryForm,
+} from '../../services/enquiryService'
 import './ContactSection.css'
 
 const CATEGORY_OPTIONS = [
@@ -17,22 +24,88 @@ const CATEGORY_OPTIONS = [
   'Other Enquiry'
 ]
 
-export default function ContactSection({ id = 'contact' }) {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    companyName: '',
-    email: '',
-    phone: '',
-    productCategory: '',
-    message: '',
-    botField: '' // Honeypot anti-spam
-  })
+const EMPTY_FORM_DATA = {
+  fullName: '',
+  companyName: '',
+  email: '',
+  phone: '',
+  productCategory: '',
+  message: '',
+  botField: '' // Honeypot anti-spam
+}
 
+const DEFAULT_ENQUIRY_CONTEXT = {
+  enquiryType: 'contact_enquiry',
+  enquirySource: 'website_contact_form',
+  productCategory: '',
+  productName: '',
+  productBrand: '',
+  productModel: '',
+  capacityRating: '',
+  selectedService: '',
+  projectRequirements: ''
+}
+
+export default function ContactSection({ id = 'contact' }) {
+  const [formData, setFormData] = useState(EMPTY_FORM_DATA)
+  const [enquiryContext, setEnquiryContext] = useState(DEFAULT_ENQUIRY_CONTEXT)
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [confirmedReceipt, setConfirmedReceipt] = useState(null)
   const [submitError, setSubmitError] = useState('')
   const [showDirectFallback, setShowDirectFallback] = useState(false)
+
+  const serviceDivisionRef = useRef('electrical')
+  const idempotencyKeyRef = useRef(generateIdempotencyKey())
+
+  useEffect(() => {
+    const handleServiceContext = (e) => {
+      if (e?.detail?.division === 'civil' || e?.detail?.division === 'electrical') {
+        serviceDivisionRef.current = e.detail.division
+      }
+    }
+
+    const handlePrepareEnquiry = (e) => {
+      const detail = e?.detail || {}
+      const requestedCat = String(detail.productCategory || '').trim()
+      const matchedCat = requestedCat
+        ? CATEGORY_OPTIONS.includes(requestedCat)
+          ? requestedCat
+          : 'Other Enquiry'
+        : ''
+
+      setConfirmedReceipt(null)
+      setSubmitError('')
+      setShowDirectFallback(false)
+      setErrors({})
+      idempotencyKeyRef.current = generateIdempotencyKey()
+
+      setEnquiryContext({
+        enquiryType: detail.enquiryType || 'contact_enquiry',
+        enquirySource: detail.enquirySource || 'website_contact_form',
+        productCategory: matchedCat,
+        productName: String(detail.productName || '').trim(),
+        productBrand: String(detail.productBrand || '').trim(),
+        productModel: String(detail.productModel || '').trim(),
+        capacityRating: String(detail.capacityRating || '').trim(),
+        selectedService: String(detail.selectedService || '').trim(),
+        projectRequirements: String(detail.projectRequirements || '').trim()
+      })
+
+      setFormData((prev) => ({
+        ...prev,
+        productCategory: matchedCat || prev.productCategory,
+        message: detail.message ? String(detail.message) : prev.message
+      }))
+    }
+
+    window.addEventListener('adr-service-context', handleServiceContext)
+    window.addEventListener('adr-prepare-enquiry', handlePrepareEnquiry)
+    return () => {
+      window.removeEventListener('adr-service-context', handleServiceContext)
+      window.removeEventListener('adr-prepare-enquiry', handlePrepareEnquiry)
+    }
+  }, [])
 
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(
@@ -55,52 +128,27 @@ export default function ContactSection({ id = 'contact' }) {
     return `mailto:project.adrenterprise@gmail.com?cc=salesadrenterprises@gmail.com&subject=${subject}&body=${body}`
   }
 
-  const validate = () => {
-    const newErrors = {}
-
-    // Full name
-    if (!formData.fullName.trim()) {
-      newErrors.fullName = 'Full Name is required.'
-    } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = 'Please enter at least 2 characters.'
-    }
-
-    // Email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email Address is required.'
-    } else if (!emailRegex.test(formData.email.trim())) {
-      newErrors.email = 'Please enter a valid email address.'
-    }
-
-    // Phone
-    const cleanPhone = formData.phone.replace(/[\s\-\(\)\+]/g, '')
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone Number is required.'
-    } else if (cleanPhone.length < 10) {
-      newErrors.phone = 'Please enter a valid phone number (min 10 digits).'
-    }
-
-    // Product Category
-    if (!formData.productCategory) {
-      newErrors.productCategory = 'Please select a product or service category.'
-    }
-
-    // Message
-    if (!formData.message.trim()) {
-      newErrors.message = 'Please describe your requirement or project details.'
-    } else if (formData.message.trim().length < 8) {
-      newErrors.message = 'Please provide a little more detail (min 8 characters).'
-    }
-
-    return newErrors
-  }
-
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
 
-    // Clear error on change
+    // Generate a fresh idempotency key when customer alters enquiry contents
+    idempotencyKeyRef.current = generateIdempotencyKey()
+
+    // Clear previous product metadata if user switches away to another category
+    if (name === 'productCategory' && enquiryContext.productName && value !== enquiryContext.productCategory) {
+      setEnquiryContext((prev) => ({
+        ...prev,
+        enquiryType: 'contact_enquiry',
+        productCategory: '',
+        productName: '',
+        productBrand: '',
+        productModel: '',
+        capacityRating: '',
+        projectRequirements: ''
+      }))
+    }
+
     if (errors[name]) {
       setErrors((prev) => {
         const updated = { ...prev }
@@ -123,7 +171,7 @@ export default function ContactSection({ id = 'contact' }) {
       throw new Error('Bot submission blocked')
     }
 
-    const validationErrors = validate()
+    const validationErrors = validateEnquiryForm(formData)
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
       const firstField = Object.keys(validationErrors)[0]
@@ -132,74 +180,69 @@ export default function ContactSection({ id = 'contact' }) {
       throw new Error('Please fill required fields')
     }
 
-    const endpoint = (import.meta.env.VITE_ENQUIRY_ENDPOINT || '').trim()
-    const isSafeEndpoint =
-      endpoint.startsWith('https://') ||
-      endpoint.startsWith('/') ||
-      endpoint.startsWith('http://localhost') ||
-      endpoint.startsWith('http://127.0.0.1')
-
-    if (!endpoint || !isSafeEndpoint) {
-      setShowDirectFallback(true)
-      setSubmitError(
-        'Online form delivery is pending endpoint configuration. Please send your enquiry directly using the email or phone link below.'
-      )
-      throw new Error('Enquiry endpoint is not configured')
-    }
+    const resolvedType = resolveEnquiryType({
+      explicitType: enquiryContext.enquiryType,
+      productCategory: formData.productCategory,
+      productName: enquiryContext.productName,
+      capacityRating: enquiryContext.capacityRating,
+      serviceDivision: serviceDivisionRef.current,
+      message: formData.message
+    })
 
     const payload = {
-      fullName: formData.fullName.trim().slice(0, 120),
-      companyName: formData.companyName.trim().slice(0, 150),
-      email: formData.email.trim().slice(0, 160),
-      phone: formData.phone.trim().slice(0, 32),
+      enquiryType: resolvedType,
+      enquirySource: enquiryContext.enquirySource || 'website_contact_form',
+      fullName: formData.fullName.trim().slice(0, 100),
+      ...(formData.companyName.trim() ? { companyName: formData.companyName.trim().slice(0, 150) } : {}),
+      email: formData.email.trim().slice(0, 254),
+      phone: formData.phone.trim().slice(0, 30),
       productCategory: formData.productCategory.trim().slice(0, 120),
-      message: formData.message.trim().slice(0, 3000),
-      source: 'ADR Enterprises Website',
-      submittedAt: new Date().toISOString()
+      ...(enquiryContext.productName ? { productName: enquiryContext.productName.slice(0, 200) } : {}),
+      ...(enquiryContext.productBrand ? { productBrand: enquiryContext.productBrand.slice(0, 120) } : {}),
+      ...(enquiryContext.productModel ? { productModel: enquiryContext.productModel.slice(0, 120) } : {}),
+      ...(enquiryContext.capacityRating ? { capacityRating: enquiryContext.capacityRating.slice(0, 60) } : {}),
+      ...(enquiryContext.selectedService ? { selectedService: enquiryContext.selectedService.slice(0, 200) } : {}),
+      ...(enquiryContext.projectRequirements ? { projectRequirements: enquiryContext.projectRequirements.slice(0, 3000) } : {}),
+      message: formData.message.trim().slice(0, 5000),
+      botField: formData.botField
     }
-
-    const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 12000)
 
     setIsSubmitting(true)
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal
+      const result = await submitEnquiry(payload, {
+        idempotencyKey: idempotencyKeyRef.current
       })
 
-      let responseData = null
-      const contentType = response.headers.get('content-type') || ''
-      if (contentType.includes('application/json')) {
-        responseData = await response.json().catch(() => null)
+      if (result.ok) {
+        setConfirmedReceipt({
+          reference: result.reference,
+          fullName: payload.fullName,
+          productCategory: payload.productCategory
+        })
+        setFormData(EMPTY_FORM_DATA)
+        setEnquiryContext(DEFAULT_ENQUIRY_CONTEXT)
+        setErrors({})
+        setSubmitError('')
+        setShowDirectFallback(false)
+        idempotencyKeyRef.current = generateIdempotencyKey()
+        return
       }
 
-      if (
-        !response.ok ||
-        responseData?.ok === false ||
-        responseData?.success === false
-      ) {
-        throw new Error(
-          responseData?.message || `Server responded with status ${response.status}`
-        )
+      if (result.errors) {
+        const mappedErrors = {}
+        for (const [k, msg] of Object.entries(result.errors)) {
+          mappedErrors[k] = msg
+        }
+        setErrors(mappedErrors)
+        const firstField = Object.keys(mappedErrors)[0]
+        const inputEl = document.getElementById(`contact-${firstField}`)
+        if (inputEl) inputEl.focus()
       }
 
-      setIsSubmitted(true)
-    } catch (err) {
       setShowDirectFallback(true)
-      setSubmitError(
-        err?.name === 'AbortError'
-          ? 'The request timed out. Please try again or reach us directly via email or phone below.'
-          : 'Unable to submit online right now. Please try again or reach us directly via email or phone below.'
-      )
-      throw err
+      setSubmitError(result.message)
+      throw new Error(result.message)
     } finally {
-      clearTimeout(timeoutId)
       setIsSubmitting(false)
     }
   }
@@ -208,25 +251,19 @@ export default function ContactSection({ id = 'contact' }) {
     e.preventDefault()
     try {
       await handleSlideConfirm()
-    } catch (err) {
-      // Handled via validation
+    } catch {
+      // Errors rendered cleanly inline inside the form
     }
   }
 
   const handleReset = () => {
-    setFormData({
-      fullName: '',
-      companyName: '',
-      email: '',
-      phone: '',
-      productCategory: '',
-      message: '',
-      botField: ''
-    })
+    setFormData(EMPTY_FORM_DATA)
+    setEnquiryContext(DEFAULT_ENQUIRY_CONTEXT)
     setErrors({})
-    setIsSubmitted(false)
+    setConfirmedReceipt(null)
     setSubmitError('')
     setShowDirectFallback(false)
+    idempotencyKeyRef.current = generateIdempotencyKey()
   }
 
   return (
@@ -249,7 +286,7 @@ export default function ContactSection({ id = 'contact' }) {
           {/* Left Column: Industrial Photography */}
           <div className="contact-image-wrap">
             <img
-              src="/images/contact/contact-hero.jpg"
+              src={contactHeroImg}
               alt="ADR Enterprises Modern Electrical Infrastructure and Street Lighting"
               className="contact-image"
               loading="lazy"
@@ -258,7 +295,7 @@ export default function ContactSection({ id = 'contact' }) {
 
           {/* Right Column: Contact Enquiry Form Card */}
           <div className="contact-form-card">
-            {isSubmitted ? (
+            {confirmedReceipt ? (
               <div className="contact-success-state" role="alert" aria-live="polite">
                 <div className="success-icon-wrap" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -266,12 +303,17 @@ export default function ContactSection({ id = 'contact' }) {
                     <polyline points="22 4 12 14.01 9 11.01" />
                   </svg>
                 </div>
-                <h3 className="success-title">Enquiry Sent Successfully!</h3>
+                <h3 className="success-title">Thank you for your enquiry!</h3>
                 <p className="success-desc">
-                  Thank you, <strong>{formData.fullName}</strong>. We have received your project requirements for{' '}
-                  <span className="text-orange">{formData.productCategory}</span>.
+                  Thank you, <strong>{confirmedReceipt.fullName}</strong>. Your enquiry for{' '}
+                  <span className="text-orange">{confirmedReceipt.productCategory}</span> has been submitted successfully. Our team will contact you shortly.
                 </p>
                 <div className="success-meta-box">
+                  {confirmedReceipt.reference && (
+                    <p className="meta-text">
+                      Enquiry Reference: <strong>{confirmedReceipt.reference}</strong>
+                    </p>
+                  )}
                   <p className="meta-text">
                     Our technical and estimating team will review your enquiry and contact you within <strong>24 business hours</strong>.
                   </p>
@@ -319,7 +361,7 @@ export default function ContactSection({ id = 'contact' }) {
                       value={formData.botField}
                       onChange={handleChange}
                       tabIndex={-1}
-                      autoComplete="off"
+                      autoComplete="new-password"
                     />
                   </div>
 
@@ -472,8 +514,10 @@ export default function ContactSection({ id = 'contact' }) {
                   <div className="contact-slide-wrap">
                     <SlideCommit
                       label="Slide to Send Enquiry"
+                      pendingLabel="Submitting..."
                       doneLabel="Enquiry Sent!"
                       errorLabel={submitError ? 'Delivery Unavailable' : 'Check Form Fields'}
+                      disabled={isSubmitting}
                       onConfirm={handleSlideConfirm}
                       trackColor="#062B59"
                       handleColor="#FF6500"

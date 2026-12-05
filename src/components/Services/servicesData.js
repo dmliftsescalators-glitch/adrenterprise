@@ -1,8 +1,5 @@
 import transformerImg from '../../assets/images/service-transformer.jpg'
-import htPanelsImg from '../../assets/images/service-ht-panels.jpg'
 import cableLayingImg from '../../assets/images/service-cable-laying.jpg'
-import poleErectionImg from '../../assets/images/service-pole-erection.jpg'
-import streetLightingImg from '../../assets/images/service-street-lighting.jpg'
 import liftErectionImg from '../../assets/images/service-lift-erection.jpg'
 import buildingImg from '../../assets/images/service-building-construction.jpg'
 import layoutImg from '../../assets/images/service-layout-development.jpg'
@@ -26,7 +23,7 @@ export const servicesData = [
     id: 'ht-panels-equipment',
     title: 'HT Panels & Equipment',
     iconType: 'ht-panels',
-    image: htPanelsImg,
+    image: '/images/products/panels/ht-lt-panel.jpg',
     imageAlt: 'Industrial HT electrical control panels and switchgear',
     description:
       'Installation, integration and commissioning of HT electrical panels, switchgear and associated equipment for dependable power distribution.',
@@ -54,7 +51,7 @@ export const servicesData = [
     id: 'street-lighting-pole-erection',
     title: 'Street Lighting & Pole Erection',
     iconType: 'street-lighting-poles',
-    image: poleErectionImg,
+    image: '/images/products/poles/octagonal-pole.jpg',
     imageAlt: 'Turnkey street lighting fixtures and galvanized pole erection',
     description:
       'Turnkey erection of octagonal and tubular poles, high mast lighting towers, and complete LED street lighting systems for highways and infrastructure.',

@@ -162,7 +162,7 @@ export default function ProductDetailsModal({ product, isOpen, onClose, onEnquir
                 className="btn-modal-enquire"
                 onClick={() => {
                   onClose()
-                  onEnquire(product, selectedRating)
+                  onEnquire(product, selectedRating, activeSpecifications)
                 }}
               >
                 <span>Request a Quote / Enquire Now</span>

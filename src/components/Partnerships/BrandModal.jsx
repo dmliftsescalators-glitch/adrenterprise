@@ -63,7 +63,19 @@ function BrandModal({ brand, onClose }) {
           <a
             href="#contact"
             className="brand-modal-cta-btn"
-            onClick={onClose}
+            onClick={() => {
+              window.dispatchEvent(
+                new CustomEvent('adr-prepare-enquiry', {
+                  detail: {
+                    enquiryType: 'product_enquiry',
+                    enquirySource: 'brand_partnership_modal',
+                    productBrand: brand.name,
+                    message: `Enquiry regarding ${brand.name} (${brand.category}) products. Please share availability, specifications, and quotation details.`,
+                  },
+                })
+              )
+              onClose()
+            }}
           >
             Inquire About {brand.name} Products →
           </a>

@@ -12,7 +12,7 @@ import {
   IconArrowRight,
   IconCheck
 } from './ProductIcons'
-import indoasianLogo from '../../assets/brands/indoasian.png'
+import indoasianLogo from '../../assets/brands/indoasian.webp'
 import csLogo from '../../assets/brands/cs-electric.svg'
 import ltLogo from '../../assets/brands/larsen-toubro.svg'
 import './Products.css'
@@ -195,59 +195,56 @@ export default function ProductsSection() {
     }
   }
 
-  const handleEnquireProduct = (prod, selectedRating) => {
+  const handleEnquireProduct = (prod, selectedRating, activeSpecifications) => {
     setDetailProduct(null)
     const contactEl = document.getElementById('contact')
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
 
+    const rawCategory = prod?.category || activeCategory.name || 'Lighting Products'
+    const mappedCategory = CONTACT_CATEGORY_MAP[rawCategory] || rawCategory
+    const productName = prod?.fullName || prod?.name || ''
+    const productBrand =
+      prod?.availableBrands?.join(' / ') || prod?.brand || ''
+    const specsList = activeSpecifications || prod?.specifications || []
+    const modelSpec = Array.isArray(specsList)
+      ? specsList.find((s) => /model/i.test(String(s?.label || '')))
+      : null
+    const productModel = prod?.model || modelSpec?.value || ''
+    const selectedSegment =
+      prod?.divisionName || (rawCategory === 'DG Sets' ? prod?.name : '')
+    const capacityRating = selectedRating || ''
+
+    const detailsParts = [
+      `Enquiry regarding: ${productName || mappedCategory}`,
+      selectedSegment ? `Segment: ${selectedSegment}` : null,
+      capacityRating ? `Selected Capacity: ${capacityRating}` : null,
+      productBrand ? `Brand: ${productBrand}` : null,
+      productModel ? `Model: ${productModel}` : null,
+    ].filter(Boolean)
+
+    const messageText = `${detailsParts.join(' | ')}. Please share technical specifications, pricing, and delivery availability.`
+
+    window.dispatchEvent(
+      new CustomEvent('adr-prepare-enquiry', {
+        detail: {
+          enquiryType: 'product_enquiry',
+          enquirySource: 'product_catalogue_modal',
+          productCategory: mappedCategory,
+          productName,
+          productBrand,
+          productModel,
+          capacityRating,
+          projectRequirements: selectedSegment ? `Segment: ${selectedSegment}` : '',
+          message: messageText,
+        },
+      })
+    )
+
     setTimeout(() => {
-      const targetCategory =
-        CONTACT_CATEGORY_MAP[prod?.category] ||
-        prod?.category ||
-        activeCategory.name ||
-        'Lighting Products'
-
-      const selectEl = document.getElementById('contact-productCategory')
-      if (selectEl) {
-        const nativeSelectSetter = Object.getOwnPropertyDescriptor(
-          window.HTMLSelectElement.prototype,
-          'value'
-        )?.set
-        const hasOption = Array.from(selectEl.options).some(
-          (opt) => opt.value === targetCategory
-        )
-        const valueToSet = hasOption ? targetCategory : 'Other Enquiry'
-        if (nativeSelectSetter) {
-          nativeSelectSetter.call(selectEl, valueToSet)
-        } else {
-          selectEl.value = valueToSet
-        }
-        selectEl.dispatchEvent(new Event('change', { bubbles: true }))
-      }
-
       const messageEl = document.getElementById('contact-message')
-      if (messageEl && prod) {
-        const ratingStr = selectedRating
-          ? ` - Selected Option: ${selectedRating}`
-          : ''
-        const brandStr =
-          prod.availableBrands?.join(' / ') || prod.brand || 'ADR Verified Supply'
-        const messageText = `Enquiry regarding: ${prod.fullName || prod.name
-          }${ratingStr} (Brand: ${brandStr}). Please share technical specifications, pricing, and delivery availability.`
-
-        const nativeTextareaSetter = Object.getOwnPropertyDescriptor(
-          window.HTMLTextAreaElement.prototype,
-          'value'
-        )?.set
-        if (nativeTextareaSetter) {
-          nativeTextareaSetter.call(messageEl, messageText)
-        } else {
-          messageEl.value = messageText
-        }
-        messageEl.dispatchEvent(new Event('input', { bubbles: true }))
-        messageEl.dispatchEvent(new Event('change', { bubbles: true }))
+      if (messageEl) {
         messageEl.focus({ preventScroll: true })
       }
     }, 450)

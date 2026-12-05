@@ -835,7 +835,7 @@ export const dgSetsCategories = [
     "availableBrands": [
       "Greaves Cotton"
     ],
-    "image": "/images/products/dg-sets/small-capacity-dg-sets.png",
+    "image": "/images/products/dg-sets/small-capacity-dg-sets.webp",
     "badge": "5 \u2013 25 kVA",
     "ratings": [
       "5 kVA",
@@ -907,7 +907,7 @@ export const dgSetsCategories = [
     "availableBrands": [
       "Greaves Cotton"
     ],
-    "image": "/images/products/dg-sets/commercial-industrial-dg-sets.png",
+    "image": "/images/products/dg-sets/commercial-industrial-dg-sets.webp",
     "badge": "50 \u2013 200 kVA",
     "ratings": [
       "50 kVA",
@@ -979,7 +979,7 @@ export const dgSetsCategories = [
     "availableBrands": [
       "Greaves Cotton"
     ],
-    "image": "/images/products/dg-sets/heavy-duty-dg-sets.png",
+    "image": "/images/products/dg-sets/heavy-duty-dg-sets.webp",
     "badge": "250 \u2013 500 kVA",
     "ratings": [
       "250 kVA",
@@ -1051,7 +1051,7 @@ export const dgSetsCategories = [
     "availableBrands": [
       "Greaves Cotton"
     ],
-    "image": "/images/products/dg-sets/mega-capacity-dg-sets.png",
+    "image": "/images/products/dg-sets/mega-capacity-dg-sets.webp",
     "badge": "1010 \u2013 2500 kVA",
     "ratings": [
       "1010 kVA",
@@ -1520,7 +1520,7 @@ export const productCategories = [
         categoryId: 'lighting',
         brand: 'Crompton',
         availableBrands: ['Havells', 'Crompton', 'Halonix'],
-        image: '/images/products/lighting/other-lighting/led-linear-light.png',
+        image: '/images/products/lighting/other-lighting/led-linear-light.webp',
         badge: 'Architectural',
         typicalApplication: 'Continuous, uniform lighting for workspaces, corridors and retail areas.',
         description: 'Architectural linear LED pendant fixtures in matte black finish, suspended by aircraft cables. Provides clean continuous runs of seamless illumination for modern workspaces, boardrooms, and upscale retail corridors.',
@@ -1551,7 +1551,7 @@ export const productCategories = [
         categoryId: 'lighting',
         brand: 'Havells',
         availableBrands: ['Havells', 'Crompton', 'Halonix'],
-        image: '/images/products/lighting/other-lighting/led-downlight.png',
+        image: '/images/products/lighting/other-lighting/led-downlight.webp',
         badge: 'COB Focus',
         typicalApplication: 'Focused and general lighting for homes, offices and commercial interiors.',
         description: 'Recessed circular COB LED downlights with deep reflector optics and grooved aluminum heat sinks. Engineered for warm, glare-free accent and ambient lighting in hospitality, retail, and commercial interiors.',
@@ -1954,7 +1954,7 @@ export const productCategories = [
     icon: 'IconDGSet',
     brands: ['Greaves Cotton'],
     description: 'Greaves Cotton soundproof diesel generator sets from 5 kVA to 2500 kVA for prime power and standby emergency backup.',
-    featuredImage: '/images/products/dg-sets/commercial-industrial-dg-sets.png',
+    featuredImage: '/images/products/dg-sets/commercial-industrial-dg-sets.webp',
     products: dgSetsCategories
   },
     {
@@ -1967,7 +1967,7 @@ export const productCategories = [
     "Sintex"
   ],
   "description": "Rugged, moulded SMC insulating junction boxes, meter boxes and distribution enclosures for safe, weatherproof electrical connections.",
-  "featuredImage": "/images/products/enclosures/smc-junction-box.png",
+  "featuredImage": "/images/products/enclosures/smc-junction-box.webp",
   "products": [
     {
       "id": "enclosures-smc-junction-boxes",
@@ -1979,7 +1979,7 @@ export const productCategories = [
       "availableBrands": [
         "Sintex"
       ],
-      "image": "/images/products/enclosures/smc-junction-box.png",
+      "image": "/images/products/enclosures/smc-junction-box.webp",
       "badge": "Weatherproof",
       "typicalApplication": "Rugged, moulded SMC insulating junction boxes for safe and durable electrical connections in industrial and outdoor applications.",
       "description": "Hot compression moulded Sheet Moulding Compound (SMC) electrical junction boxes offering zero corrosion, 100% rust-proof performance, high electrical insulation, and IP65/IP66 weatherproof outdoor sealing.",
@@ -2081,7 +2081,7 @@ export const productCategories = [
       "availableBrands": [
         "Sintex"
       ],
-      "image": "/images/products/enclosures/smc-distribution-box.png",
+      "image": "/images/products/enclosures/smc-distribution-box.webp",
       "badge": "Heavy Duty",
       "typicalApplication": "Heavy-duty SMC distribution enclosures for housing MCBs, MCCBs and distribution equipment with high electrical insulation and corrosion resistance.",
       "description": "Modular pillar and wall-mounting electrical distribution boxes constructed from compression moulded thermoset composite. Complete with modular DIN-rails, busbars, and 3-point central latching lock for power sub-distribution.",
@@ -2301,7 +2301,7 @@ export const productCategories = [
     "Sintex"
   ],
   "description": "High-strength SMC sheets, FRP structural pultruded sections, anti-slip chequered plates, substation fencing, and walkway gratings.",
-  "featuredImage": "/images/products/industrial-frp-smc/smc-sheet.png",
+  "featuredImage": "/images/products/industrial-frp-smc/smc-sheet.webp",
   "products": [
     {
       "id": "industrial-smc-sheets",
@@ -2313,7 +2313,7 @@ export const productCategories = [
       "availableBrands": [
         "Sintex"
       ],
-      "image": "/images/products/industrial-frp-smc/smc-sheet.png",
+      "image": "/images/products/industrial-frp-smc/smc-sheet.webp",
       "badge": "High Strength",
       "typicalApplication": "High-strength, dimensionally stable SMC sheets for industrial and electrical applications.",
       "description": "Compression moulded Sheet Moulding Compound (SMC) flat composite sheets delivering high mechanical strength, zero warpage, exceptional arc resistance, and high comparative tracking index (CTI >600V).",

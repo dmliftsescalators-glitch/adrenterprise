@@ -11,7 +11,18 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+build
+coverage
+.vite
+.cache
 scratch
+tmp/
+backup/
+backups/
+test-results/
+playwright-report/
+*.zip
+*.tar.gz
 
 # Editor & System
 .vscode
@@ -22,7 +33,6 @@ Thumbs.db
 
 # Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
 !.env.example
 tmp/

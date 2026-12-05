@@ -42,6 +42,7 @@ const Spinner = ({ size }) => (
 
 export default function SlideCommit({
   label = 'Slide to pay',
+  pendingLabel = '',
   doneLabel = 'Paid',
   errorLabel = 'Payment failed',
   onConfirm,
@@ -365,6 +366,7 @@ export default function SlideCommit({
             </motion.span>
             <motion.span className="slide-commit__spin" style={{ opacity: spin }} aria-hidden="true">
               <Spinner size={iconSize} />
+              {pendingLabel ? <span>{pendingLabel}</span> : null}
             </motion.span>
             <motion.span
               className="slide-commit__done"
@@ -379,7 +381,7 @@ export default function SlideCommit({
           </motion.div>
         </motion.div>
         <span className="slide-commit__sr" aria-live="polite">
-          {phase === 'pending' ? 'Working' : phase === 'done' ? doneLabel : phase === 'error' ? errorLabel : ''}
+          {phase === 'pending' ? (pendingLabel || 'Working') : phase === 'done' ? doneLabel : phase === 'error' ? errorLabel : ''}
         </span>
       </motion.div>
     </div>
